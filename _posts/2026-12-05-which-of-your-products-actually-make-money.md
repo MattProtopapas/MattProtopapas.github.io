@@ -1,7 +1,7 @@
 Ask the owner of a small retailer, wholesaler or webshop which product makes them the most
 money and they will usually name the best seller — the one that fills the order book, the
 one the sales team talks about, the one that has to be re-ordered every fortnight. Ask what
-that product earns *after* the returns that come back, the minutes it takes to pick and pack,
+that product earns after the returns that come back, the minutes it takes to pick and pack,
 and the shelf space it takes up, and the answer changes to: "Well, it must be doing fine —
 look at the volume."
 
