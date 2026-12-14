@@ -10,7 +10,7 @@ due date in October are the ones that quietly become uncollectable by March. A s
 cash until the customer pays, and for many small companies the money owed *to* them is the
 largest asset on the balance sheet after stock.
 
-This blog keeps returning to one idea: replace gut feel with a number. The
+This entire blog keeps returning to one idea: replace gut feel with a number. The
 [working capital](/2026/08/27/how-much-working-capital-should-be-tied-up-in-inventory/) post
 looked at cash tied up in stock; the
 [cash buffer](/2026/11/07/how-much-cash-does-a-small-business-need-to-avoid-running-short/)
