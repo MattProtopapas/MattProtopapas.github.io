@@ -251,7 +251,7 @@ You don't need to know Git or the command line to get the code onto your compute
    set up a Python environment and install the dependencies listed in
    `requirements.txt` — no coding experience required to get it running.
 
-If you're comfortable with Git,
+If you're comfortable with Git then
 `git clone https://github.com/MattProtopapas/expense-anomaly-detection-for-smes.git` does the
 same thing in one step.
 
