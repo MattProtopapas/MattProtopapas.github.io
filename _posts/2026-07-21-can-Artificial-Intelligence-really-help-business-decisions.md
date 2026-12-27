@@ -1,5 +1,9 @@
 Generally speaking there are 3 kind of decisions: *strategic*, *tactical* and *operational* (day-to-day).
 
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1.5em;">
+  <iframe src="https://www.youtube.com/embed/lguGX-4Eg8k" title="Can AI really help your business decisions?" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
 Data & Analytics have been useful to all of them, but with a varying degree of value.
 
 To explain these types of decisions, I’ll use an example from football.

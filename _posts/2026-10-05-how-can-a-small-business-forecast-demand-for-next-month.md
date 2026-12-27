@@ -5,6 +5,10 @@ that one in October." Sometimes the feeling is right. But the order goes in week
 the sales happen, the supplier's lead time is fixed, and every unit the feeling gets wrong
 becomes either a stockout or a pallet of stock that sits in the warehouse until spring.
 
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1.5em;">
+  <iframe src="https://www.youtube.com/embed/FdBnRLPrFYw" title="How can a small business forecast demand for next month?" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
 Every inventory post on this blog so far has quietly assumed demand was known. The
 [reorder points and safety stock](/2026/07/27/inventory-control-for-Small-and-Medium-companies/)
 post asked *how much to order and when*; the

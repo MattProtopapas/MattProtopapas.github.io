@@ -5,6 +5,10 @@ much more specific answer — because the customer remembers the order that arri
 days late, and the one that arrived on time but with half the quantity, and doesn't much
 care which was the warehouse's fault and which was the carrier's.
 
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1.5em;">
+  <iframe src="https://www.youtube.com/embed/YmNlh8cwpJE" title="Are your orders arriving on time and in full? OTIF explained" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
 Earlier posts on this blog looked at stock from the inside: [how much to order and
 when](/2026/07/27/inventory-control-for-Small-and-Medium-companies/), and [how much
 working capital](/2026/08/27/how-much-working-capital-should-be-tied-up-in-inventory/)

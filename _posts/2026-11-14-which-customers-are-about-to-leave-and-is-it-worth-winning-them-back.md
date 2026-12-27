@@ -5,6 +5,10 @@ how much revenue that represents, and whether the last "we miss you" discount ac
 brought anyone back, and the conversation usually ends with a shrug: "We only notice
 when they're gone."
 
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1.5em;">
+  <iframe src="https://www.youtube.com/embed/2D7BAtlZLGc" title="Which customers are about to leave? Spot them early" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
 That is the expensive moment to notice. Winning a new customer typically costs several
 times more than keeping an existing one, and a customer who has been silent for a year is
 rarely coming back at any price. The useful moment is much earlier: when a customer who

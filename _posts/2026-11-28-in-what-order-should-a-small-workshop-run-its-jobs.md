@@ -5,6 +5,10 @@ that lateness came from the order the jobs were run in rather than from not havi
 people or machines, and whether the new machine they are thinking about buying would
 actually fix it, and the conversation usually ends with a shrug: "We're just busy."
 
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1.5em;">
+  <iframe src="https://www.youtube.com/embed/tqWVjMSjjkY" title="Which job first? Scheduling for small workshops" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
 Busy is not a diagnosis. A workshop running at 90% of its capacity can deliver almost
 everything on time or miss one order in five, depending on nothing more than the *order*
 in which the work is released to the machines. That is the cheapest improvement a small

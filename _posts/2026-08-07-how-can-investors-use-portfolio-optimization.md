@@ -6,6 +6,10 @@ case." That instinct isn't wrong, but it's also not a number. It doesn't say *ho
 risk that mix carries, whether a different split would have earned more for the same
 risk, or whether one of the holdings is quietly doing nothing for the portfolio at all.
 
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1.5em;">
+  <iframe src="https://www.youtube.com/embed/VqG8DSWqlzA" title="Is your spare cash invested wisely? Portfolio optimization explained" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
 Previous posts on this blog have made the same argument for
 [sales data](/2026/08/03/how-can-a-small-company-use-market-basket-analysis/) and
 [stock data](/2026/07/27/inventory-control-for-Small-and-Medium-companies/): replace gut

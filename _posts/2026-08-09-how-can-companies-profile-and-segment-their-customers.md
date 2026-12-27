@@ -6,6 +6,10 @@ team can actually act on. Without that step, every customer gets the same email,
 discount, the same win-back offer — and the offer that would have worked on a lapsing
 big-spender gets wasted on someone who was never going to buy again anyway.
 
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1.5em;">
+  <iframe src="https://www.youtube.com/embed/h4wytB_d68Q" title="Who are your best customers, and who is about to leave?" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
 Previous posts on this blog have made the same argument for
 [transaction baskets](/2026/08/03/how-can-a-small-company-use-market-basket-analysis/),
 [investment portfolios](/2026/08/07/how-can-investors-use-portfolio-optimization/), and

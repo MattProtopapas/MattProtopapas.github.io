@@ -7,6 +7,10 @@ tags: [analytics, data, AI]
 
 This is the first post on **The Matt Pro Analytics Blog** — a place for detailed posts on how AI &amp; Analytics can help companies make data-driven decisions.
 
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1.5em;">
+  <iframe src="https://www.youtube.com/embed/eyIYj5JLNPg" title="Big company analytics for small businesses? Welcome to the blog" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
 More posts are on the way, covering things like:
 
 - How AI tools can augment analytical capabilities

@@ -4,6 +4,10 @@ Ask how many days of sales are sitting in unpaid invoices right now, how much of
 overdue, which three customers account for most of it, and what the lateness costs in
 interest or in the overdraft, and the answer becomes: "I'd have to ask the bookkeeper."
 
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1.5em;">
+  <iframe src="https://www.youtube.com/embed/mhC8bVmQdtQ" title="Why is your cash arriving late? Who to chase first" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
 That gap matters most in December. Customers close their year by holding on to cash; your
 own January brings rent, tax and supplier bills; and the invoices that slipped past their
 due date in October are the ones that quietly become uncollectable by March. A sale is not

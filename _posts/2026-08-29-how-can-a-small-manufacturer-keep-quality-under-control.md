@@ -6,6 +6,10 @@ the machine logs them to a CSV nobody opens — and then use them exactly once: 
 numbers can answer goes unasked: **is the process itself behaving normally, or has
 something changed?**
 
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1.5em;">
+  <iframe src="https://www.youtube.com/embed/zeVVW7807bo" title="Is your production line drifting? Quality control for small makers" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
 Previous posts on this blog have made the same argument for
 [stock reordering](/2026/07/27/inventory-control-for-Small-and-Medium-companies/),
 [cross-selling](/2026/08/03/how-can-a-small-company-use-market-basket-analysis/), and

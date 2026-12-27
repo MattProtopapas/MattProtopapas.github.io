@@ -7,6 +7,10 @@ none of it answers the one question that actually determines whether the project
 company richer or poorer: **does the money it returns, discounted for time and risk, exceed
 the money it costs?**
 
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1.5em;">
+  <iframe src="https://www.youtube.com/embed/uaxlHcFYBU0" title="Which big investments should your business fund?" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
 Previous posts on this blog have made the same argument for
 [stock data](/2026/07/27/inventory-control-for-Small-and-Medium-companies/) and
 [investment portfolios](/2026/08/07/how-can-investors-use-portfolio-optimization/): replace

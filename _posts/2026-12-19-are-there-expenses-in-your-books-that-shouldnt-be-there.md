@@ -5,6 +5,10 @@ many payments landed just below that five-thousand line this year, and whether t
 one person approves look like the amounts everyone else approves, and the answer is usually
 a pause.
 
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1.5em;">
+  <iframe src="https://www.youtube.com/embed/hAGO-FejjFs" title="Are there expenses in your books that should not be there?" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
 Most problems in an expense ledger are not fraud. They are a supplier invoice keyed in twice
 with a different reference, a large job split into three smaller bills so that it goes
 through without a second signature "to save time", or a one-off payment that is ten times a

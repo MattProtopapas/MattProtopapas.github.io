@@ -4,6 +4,10 @@ once you count the defective units, the late deliveries and the extra stock you 
 cover for them, and whether you would be in trouble if your biggest one had a bad month,
 and the answer slows down: "We've never really had a problem."
 
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1.5em;">
+  <iframe src="https://www.youtube.com/embed/obFHVx7Tbpk" title="Which suppliers can you really trust? A scorecard for SMEs" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
 That is the dangerous sentence. A supplier problem is a rare event with a large price tag,
 and the businesses it hurts most are the ones that never planned for it: a single source
 for a part that makes up half the product, a quoted lead time that is an average and not

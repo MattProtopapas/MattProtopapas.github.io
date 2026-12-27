@@ -5,6 +5,10 @@ people who used the code would have bought anyway, whether they spent less becau
 discount, or whether the same week without the email would have been just as busy, and
 the conversation usually ends with a shrug and "it felt like it worked."
 
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1.5em;">
+  <iframe src="https://www.youtube.com/embed/RGD8cKt0opA" title="Did that discount actually work? A/B testing for small businesses" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
 This blog keeps returning to the same idea: replace gut feel with a number. The
 [lead conversion](/2026/07/22/lead-conversion-analytics-for-small-companies/) post measured
 each stage of the funnel; the

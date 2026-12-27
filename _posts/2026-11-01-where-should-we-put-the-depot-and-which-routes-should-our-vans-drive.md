@@ -5,6 +5,10 @@ cheapest unit we could find when we started." Both decisions are made once, rare
 revisited, and repeated every working day for years. A van that drives 20 kilometres
 further than it needs to, 250 days a year, is a cost nobody ever sees on an invoice.
 
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1.5em;">
+  <iframe src="https://www.youtube.com/embed/YsI-H3p6tSM" title="Where should your depot be? Smarter van routes for small firms" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
 This blog keeps returning to one idea: replace gut feel with a number. The
 [inventory control](/2026/07/27/inventory-control-for-Small-and-Medium-companies/) post put
 a number on how much stock to hold; the

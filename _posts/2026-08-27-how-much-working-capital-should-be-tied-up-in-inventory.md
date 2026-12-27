@@ -4,6 +4,10 @@ when?* This post asks the finance question that sits one level above it: **how m
 capital should be tied up in inventory in the first place — and is each part of the business
 currently holding too much, or too little?**
 
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1.5em;">
+  <iframe src="https://www.youtube.com/embed/3jbCdqwtpHc" title="How much cash should be tied up in your inventory?" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
 It's a question most companies never actually put a number on. Inventory shows up on the
 balance sheet as a single line, receivables as another, payables as a third — and as long as
 the totals look stable year over year, nobody asks whether each individual business unit,

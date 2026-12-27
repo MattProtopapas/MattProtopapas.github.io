@@ -6,6 +6,10 @@ deal on," "twenty percent off always works." Sometimes it does. But nobody in th
 can say by how much volume goes up when the price comes down, which means nobody can say
 whether the discount made money or gave it away.
 
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1.5em;">
+  <iframe src="https://www.youtube.com/embed/CiGvpkd2XYA" title="How should a small business set its prices and discounts?" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
 This blog keeps returning to the same idea: replace gut feel with a number. The
 [market basket](/2026/08/03/how-can-a-small-company-use-market-basket-analysis/) post found
 which products sell together; the

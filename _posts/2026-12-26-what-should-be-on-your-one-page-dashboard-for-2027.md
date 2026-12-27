@@ -5,6 +5,10 @@ get tight; how they tell a bad week from the start of a bad trend; and what the 
 for each one and where it came from, and the answer drifts: "I just know when something's
 off."
 
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1.5em;">
+  <iframe src="https://www.youtube.com/embed/CBQ5PTq5oVQ" title="One page, twelve numbers: your dashboard for 2027" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
 Usually, by the time you *know*, it has been off for a while. Sales and the bank balance are
 the last numbers to move. By the time they do, the cause — a supplier slipping, a big
 customer paying late, a product quietly losing money — has been visible somewhere else for
