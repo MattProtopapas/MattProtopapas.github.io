@@ -33,7 +33,7 @@ covered [lead conversion](/2026/07/22/lead-conversion-analytics-for-small-compan
 [expense controls](/2026/12/19/are-there-expenses-in-your-books-that-shouldnt-be-there/).
 Each one produced a number worth knowing. Nobody can watch twenty analyses every week.
 
-So the last post of the year asks the question that ties them together: **what should be on
+So the last post of 2026 asks the question that ties them together: **what should be on
 your one-page dashboard for 2027?** The answer uses four ideas: **leading and lagging
 indicators**, a **KPI tree**, **targets set from your own history**, and **control-chart
 thinking** to tell a real move from noise.
