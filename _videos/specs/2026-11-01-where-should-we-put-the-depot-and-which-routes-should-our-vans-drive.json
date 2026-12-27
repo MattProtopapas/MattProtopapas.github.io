@@ -1,0 +1,179 @@
+{
+ "owner": "nick",
+ "youtube_title": "Where should your depot be? Smarter van routes for small firms",
+ "description": "Compare depot sites on total yearly cost, and plan van routes that waste fewer kilometres.",
+ "hashtags": [
+  "#smallbusiness",
+  "#logistics",
+  "#delivery"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "Are your vans taking the scenic route?",
+   "mood": "think",
+   "say": [
+    [
+     "owner",
+     "We chose the depot because it was cheap. The routes? My driver just knows them."
+    ]
+   ]
+  },
+  {
+   "type": "pain",
+   "title": "Habit drives the vans",
+   "items": [
+    {
+     "icon": "truck",
+     "text": "Vans crossing each other's paths"
+    },
+    {
+     "icon": "factory",
+     "text": "Depot picked on rent alone"
+    },
+    {
+     "icon": "money",
+     "text": "Half-empty vans at full cost"
+    }
+   ],
+   "mood": "sad",
+   "say": [
+    [
+     "guide",
+     "Extra kilometres never show up on an invoice, but you pay for them every working day."
+    ]
+   ]
+  },
+  {
+   "type": "route",
+   "title": "Put neighbours on the same van",
+   "stops": 9,
+   "note": "Illustrative example from the post",
+   "say": [
+    [
+     "guide",
+     "Here, 38 stops around Athens are grouped so nearby customers share a van, in a sensible order."
+    ]
+   ]
+  },
+  {
+   "type": "bars",
+   "title": "Less than half the distance",
+   "bars": [
+    {
+     "label": "Unplanned",
+     "value": 652,
+     "bad": true
+    },
+    {
+     "label": "Planned",
+     "value": 303,
+     "highlight": true
+    }
+   ],
+   "suffix": " km",
+   "note": "Illustrative example from the post",
+   "callout": "€56,695 saved a year",
+   "mood": "happy",
+   "say": [
+    [
+     "guide",
+     "Kilometres per day fall from 652 to 303. That saves 56,695 euros a year, with the same 7 vans."
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "title": "The cheapest rent is not cheapest",
+   "columns": [
+    "Depot set-up",
+    "Cost a year"
+   ],
+   "rows": [
+    [
+     "Best site",
+     "€298,821"
+    ],
+    [
+     "Cheapest rent",
+     "€305,288"
+    ],
+    [
+     "Worst site",
+     "€318,649"
+    ],
+    [
+     "Two depots",
+     "€327,791"
+    ]
+   ],
+   "highlight": 0,
+   "note": "Illustrative example from the post",
+   "say": [
+    [
+     "guide",
+     "Eight depot sites were compared. The one with the lowest rent came third, after counting the driving."
+    ]
+   ]
+  },
+  {
+   "type": "cards",
+   "title": "Questions you can now answer",
+   "cards": [
+    {
+     "icon": "factory",
+     "title": "Which site?",
+     "text": "Rent plus driving, in one number"
+    },
+    {
+     "icon": "truck",
+     "title": "Which route?",
+     "text": "Stop-by-stop lists for each driver"
+    },
+    {
+     "icon": "box",
+     "title": "How many vans?",
+     "text": "See how full each one really is"
+    },
+    {
+     "icon": "scale",
+     "title": "Second depot?",
+     "text": "Only if it saves more than it costs"
+    }
+   ],
+   "say": [
+    [
+     "guide",
+     "You can test sites, routes, van numbers and even a second depot before signing anything."
+    ]
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Your homework this week",
+   "items": [
+    "List customers, locations and daily loads",
+    "List possible depots and yearly costs",
+    "Check for half-empty vans first"
+   ],
+   "mood": "happy",
+   "say": [
+    [
+     "owner",
+     "I will list every site. Even my cousin's garage. Especially my cousin's garage."
+    ]
+   ]
+  },
+  {
+   "type": "outro",
+   "title": "Fewer kilometres. Same customers.",
+   "mood": "happy",
+   "say": [
+    [
+     "guide",
+     "Read the full post and try the free demo. Your drivers may even get home early."
+    ]
+   ]
+  }
+ ]
+}

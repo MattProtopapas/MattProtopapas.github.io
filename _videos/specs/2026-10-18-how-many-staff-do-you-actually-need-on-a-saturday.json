@@ -1,0 +1,190 @@
+{
+ "owner": "maria",
+ "youtube_title": "How many staff do you really need on a Saturday?",
+ "description": "How your till timestamps and a 100-year-old queueing formula show how many people each hour needs.",
+ "hashtags": [
+  "#smallbusiness",
+  "#cafe",
+  "#staffing"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "Three people on Saturday. But why three?",
+   "mood": "think",
+   "say": [
+    [
+     "owner",
+     "Why three staff on Saturday? Because it has always been three. Is that a reason?"
+    ]
+   ]
+  },
+  {
+   "type": "pain",
+   "title": "Paying for both mistakes",
+   "items": [
+    {
+     "icon": "people",
+     "text": "Idle staff in the quiet hours"
+    },
+    {
+     "icon": "clock",
+     "text": "Long queues at lunchtime"
+    },
+    {
+     "icon": "money",
+     "text": "Walk-outs nobody writes down"
+    }
+   ],
+   "mood": "sad",
+   "say": [
+    [
+     "guide",
+     "Your roster was copied from last month, which was copied from the month before."
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "title": "Your till already knows the rush",
+   "values": [
+    16,
+    28,
+    40,
+    52,
+    64,
+    62,
+    58,
+    52,
+    48,
+    42,
+    30,
+    20
+   ],
+   "caption": "Customers per hour on a Saturday",
+   "labels": [
+    "Opening",
+    "Noon",
+    "Closing"
+   ],
+   "note": "Illustrative example from the post",
+   "callout": "Three people at noon: 94 percent busy",
+   "say": [
+    [
+     "guide",
+     "Every receipt has a time on it. In this example, noon on Saturday brings 64 customers an hour."
+    ]
+   ]
+  },
+  {
+   "type": "cards",
+   "title": "An old formula does the maths",
+   "cards": [
+    {
+     "icon": "clock",
+     "title": "Arrivals",
+     "text": "Customers in every hour of every weekday"
+    },
+    {
+     "icon": "search",
+     "title": "Service time",
+     "text": "How long each sale really takes"
+    },
+    {
+     "icon": "people",
+     "title": "Minimum staff",
+     "text": "Meets your promise on waiting time"
+    },
+    {
+     "icon": "money",
+     "title": "Cost of mistakes",
+     "text": "Idle wages plus lost customers"
+    }
+   ],
+   "say": [
+    [
+     "guide",
+     "Queueing theory, used by call centres for a century, turns those times into staff per hour."
+    ]
+   ]
+  },
+  {
+   "type": "bars",
+   "title": "Same hours, better places",
+   "bars": [
+    {
+     "label": "Habit roster",
+     "value": 932,
+     "bad": true
+    },
+    {
+     "label": "Reshaped",
+     "value": 544,
+     "highlight": true
+    }
+   ],
+   "prefix": "€",
+   "note": "Illustrative example from the post",
+   "callout": "Saturday cost per week, same 36 hours",
+   "say": [
+    [
+     "guide",
+     "Move one person from the quiet edges to lunch. Saturday needs no extra hours at all."
+    ]
+   ]
+  },
+  {
+   "type": "stats",
+   "title": "The whole week",
+   "stats": [
+    {
+     "value": "+19",
+     "label": "staff hours a week"
+    },
+    {
+     "value": "€95k",
+     "label": "better off a year"
+    },
+    {
+     "value": "80%",
+     "label": "served within 5 minutes: the best value"
+    }
+   ],
+   "note": "Illustrative example from the post",
+   "mood": "happy",
+   "say": [
+    [
+     "guide",
+     "Across the week, 19 more staff hours are worth about 95 thousand euros a year in this example."
+    ]
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Your homework this week",
+   "items": [
+    "Export six months of till tickets",
+    "Write your roster as a grid by hour",
+    "Move hours before you hire"
+   ],
+   "mood": "happy",
+   "say": [
+    [
+     "owner",
+     "Time the coffees with a stopwatch? Fine. I will be very scientific about it."
+    ]
+   ]
+  },
+  {
+   "type": "outro",
+   "title": "Right people. Right hour.",
+   "mood": "happy",
+   "say": [
+    [
+     "guide",
+     "Read the full post and try the free demo. Your lunchtime queue will miss you."
+    ]
+   ]
+  }
+ ]
+}

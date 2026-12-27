@@ -1,0 +1,192 @@
+{
+ "owner": "george",
+ "youtube_title": "Which customers are about to leave? Spot them early",
+ "description": "Find customers who are overdue against their own habit, rank the money at risk and test a win-back offer.",
+ "hashtags": [
+  "#smallbusiness",
+  "#customers",
+  "#b2b"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "Which customers are quietly leaving?",
+   "mood": "shock",
+   "say": [
+    [
+     "owner",
+     "My best customer has gone very quiet. Is he on holiday, or with my competitor?"
+    ]
+   ]
+  },
+  {
+   "type": "pain",
+   "title": "Noticing too late",
+   "items": [
+    {
+     "icon": "clock",
+     "text": "Silence goes unnoticed"
+    },
+    {
+     "icon": "phone",
+     "text": "The loudest customer gets the call"
+    },
+    {
+     "icon": "tag",
+     "text": "Discounts sent on a hunch"
+    }
+   ],
+   "mood": "sad",
+   "say": [
+    [
+     "guide",
+     "Most firms notice only when the customer is gone, then send a discount to everybody and hope."
+    ]
+   ]
+  },
+  {
+   "type": "stats",
+   "title": "Compare each with their own habit",
+   "stats": [
+    {
+     "value": "23 days",
+     "label": "usual gap between orders"
+    },
+    {
+     "value": "72 days",
+     "label": "silent so far"
+    },
+    {
+     "value": "€70k",
+     "label": "yearly revenue at risk"
+    }
+   ],
+   "note": "Illustrative example from the post",
+   "callout": "Labelled Loyal, yet slipping away",
+   "say": [
+    [
+     "guide",
+     "This customer usually orders every 23 days. Now it has been 72. That is a red flag."
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Your call list, by money at risk",
+   "columns": [
+    "Customer",
+    "Overdue",
+    "At risk"
+   ],
+   "rows": [
+    [
+     "Wilson-Jones",
+     "3.2 times",
+     "€70,000"
+    ],
+    [
+     "Jones-Soto",
+     "4.7 times",
+     "€59,000"
+    ],
+    [
+     "Top 20 total",
+     "",
+     "€663,000"
+    ]
+   ],
+   "highlight": 0,
+   "note": "Illustrative example from the post",
+   "say": [
+    [
+     "guide",
+     "Every customer is ranked by money at stake, so your team knows who to ring first."
+    ]
+   ]
+  },
+  {
+   "type": "cards",
+   "title": "From warning to proof",
+   "cards": [
+    {
+     "icon": "warning",
+     "title": "Early warning",
+     "text": "Overdue against their own rhythm"
+    },
+    {
+     "icon": "money",
+     "title": "Money at risk",
+     "text": "Chance of leaving times yearly value"
+    },
+    {
+     "icon": "people",
+     "title": "Fair test",
+     "text": "Half get the offer, half do not"
+    },
+    {
+     "icon": "scale",
+     "title": "Real cost",
+     "text": "Discount and contacts against profit"
+    }
+   ],
+   "say": [
+    [
+     "guide",
+     "Then give half of the at-risk list an offer, keep the other half as is, and compare."
+    ]
+   ]
+  },
+  {
+   "type": "bars",
+   "title": "Too few to be sure",
+   "bars": [
+    {
+     "label": "With offer",
+     "value": 13.6,
+     "highlight": true
+    },
+    {
+     "label": "No offer",
+     "value": 4.3
+    }
+   ],
+   "suffix": "%",
+   "note": "Illustrative example from the post",
+   "callout": "About 141 per group needed to be sure",
+   "mood": "think",
+   "say": [
+    [
+     "guide",
+     "Here 3 of 22 came back with the offer, against 1 of 23 without. Promising, but it could be luck."
+    ]
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Your homework this week",
+   "items": [
+    "Export order dates, counts and spend",
+    "Ring your top accounts at risk",
+    "Always hold back a control group"
+   ],
+   "mood": "happy",
+   "say": [
+    [
+     "owner",
+     "I will call my top ten. No discount. Just me, being charming. They have been warned."
+    ]
+   ]
+  },
+  {
+   "type": "outro",
+   "title": "Catch them before they go.",
+   "mood": "happy",
+   "say": [
+    [
+     "guide",
+     "Read the full post and try the free demo. A phone call is cheaper than a goodbye."
+    ]
+   ]
+  }
+ ]
+}

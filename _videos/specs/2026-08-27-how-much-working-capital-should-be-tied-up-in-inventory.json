@@ -1,0 +1,191 @@
+{
+ "owner": "nick",
+ "youtube_title": "How much cash should be tied up in your inventory?",
+ "description": "Working-capital analysis shows which parts of your business hold too much stock, and which hold too little.",
+ "hashtags": [
+  "#smallbusiness",
+  "#cashflow",
+  "#finance",
+  "#inventory"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "The totals look fine. So where is the cash?",
+   "say": [
+    [
+     "owner",
+     "My accounts say everything is normal. My wallet would like a second opinion."
+    ]
+   ],
+   "mood": "think"
+  },
+  {
+   "type": "pain",
+   "title": "Two expensive mistakes",
+   "say": [
+    [
+     "guide",
+     "Too much stock freezes cash. Too little loses sales. Added together, the two mistakes can hide each other."
+    ]
+   ],
+   "mood": "sad",
+   "items": [
+    {
+     "icon": "box",
+     "text": "Too much: money frozen on shelves"
+    },
+    {
+     "icon": "warning",
+     "text": "Too little: sold out, sales lost"
+    },
+    {
+     "icon": "search",
+     "text": "Totals hide both problems"
+    }
+   ]
+  },
+  {
+   "type": "bars",
+   "title": "How long is your cash trapped?",
+   "say": [
+    [
+     "guide",
+     "The cash conversion cycle counts days in stock, plus days waiting for customers, minus days before you pay suppliers."
+    ]
+   ],
+   "callout": "Stock days + customer days - supplier days",
+   "note": "Illustrative example from the post",
+   "bars": [
+    {
+     "label": "Days in stock",
+     "value": 65.6
+    },
+    {
+     "label": "Customers pay",
+     "value": 48
+    },
+    {
+     "label": "You pay",
+     "value": 44
+    },
+    {
+     "label": "Cash stuck",
+     "value": 69.7,
+     "highlight": true
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "title": "What the analysis gives you",
+   "say": [
+    [
+     "guide",
+     "It shows the funding gap in money, a best stock level for each unit, and a simple label."
+    ]
+   ],
+   "cards": [
+    {
+     "icon": "clock",
+     "title": "Cash cycle",
+     "text": "Days your money is stuck"
+    },
+    {
+     "icon": "money",
+     "title": "Financing gap",
+     "text": "The amount you must fund"
+    },
+    {
+     "icon": "target",
+     "title": "Best stock level",
+     "text": "Holding cost against running out"
+    },
+    {
+     "icon": "tag",
+     "title": "Policy label",
+     "text": "Too much, too little or about right"
+    }
+   ]
+  },
+  {
+   "type": "donut",
+   "title": "The surprise inside",
+   "say": [
+    [
+     "guide",
+     "In this example, only twenty two of one hundred and forty two units were near their best stock level."
+    ]
+   ],
+   "mood": "shock",
+   "note": "Illustrative example from the post",
+   "center": "142",
+   "slices": [
+    {
+     "label": "Too little stock: 63 units",
+     "value": 63
+    },
+    {
+     "label": "Too much stock: 57 units",
+     "value": 57
+    },
+    {
+     "label": "Near the best level: 22",
+     "value": 22
+    }
+   ]
+  },
+  {
+   "type": "stats",
+   "title": "Hidden in plain sight",
+   "say": [
+    [
+     "owner",
+     "Ninety nine million extra here, eighty nine million missing there, and the total looked fine? Sneaky!"
+    ]
+   ],
+   "note": "Illustrative example from the post",
+   "stats": [
+    {
+     "value": "$99.0M",
+     "label": "above the best level"
+    },
+    {
+     "value": "$89.4M",
+     "label": "short of the best level"
+    },
+    {
+     "value": "$508.7M",
+     "label": "cash cycle to be funded"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Your homework this week",
+   "say": [
+    [
+     "guide",
+     "Check every unit, not just the total, and repeat every quarter."
+    ]
+   ],
+   "mood": "happy",
+   "items": [
+    "Gather sales, costs and balances per unit",
+    "Reject bad rows before calculating",
+    "Compare each unit with its best level"
+   ]
+  },
+  {
+   "type": "outro",
+   "title": "Free the cash. Keep the sales.",
+   "say": [
+    [
+     "guide",
+     "Read the full post and try the free demo. Your bank balance may send flowers."
+    ]
+   ],
+   "mood": "happy"
+  }
+ ]
+}

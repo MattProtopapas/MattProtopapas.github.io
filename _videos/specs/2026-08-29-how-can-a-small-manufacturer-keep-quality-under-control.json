@@ -1,0 +1,161 @@
+{
+ "owner": "eleni",
+ "youtube_title": "Is your production line drifting? Quality control for small makers",
+ "description": "Control charts and capability studies use the measurements you already take to catch problems early.",
+ "hashtags": [
+  "#smallbusiness",
+  "#manufacturing",
+  "#quality",
+  "#sixsigma"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "Would you notice if your machine drifted?",
+   "say": [
+    [
+     "owner",
+     "Every bottle passes inspection. So why does my lemonade keep running out so fast?"
+    ]
+   ],
+   "mood": "think"
+  },
+  {
+   "type": "pain",
+   "title": "Checking bottles one by one",
+   "say": [
+    [
+     "guide",
+     "Checking only pass or fail finds trouble late. Meanwhile, nobody notices the machine slowly wandering off."
+    ]
+   ],
+   "mood": "sad",
+   "items": [
+    {
+     "icon": "warning",
+     "text": "Bad units found after they are boxed"
+    },
+    {
+     "icon": "gear",
+     "text": "Fiddling with a machine that was fine"
+    },
+    {
+     "icon": "money",
+     "text": "Giving away product in every bottle"
+    }
+   ]
+  },
+  {
+   "type": "line",
+   "title": "The control chart",
+   "say": [
+    [
+     "guide",
+     "Plot the average weight each hour. Inside the limits, please leave the machine alone. Outside, go and look!"
+    ]
+   ],
+   "note": "Illustrative example from the post",
+   "values": [
+    500,
+    499.2,
+    500.8,
+    499.6,
+    500.3,
+    498.9,
+    500.1,
+    499.5,
+    500.6,
+    503,
+    503.8,
+    503.3
+   ],
+   "limits": [
+    497.14,
+    502.69
+   ],
+   "caption": "Average bottle weight in grams",
+   "callout": "Something changed on August 24"
+  },
+  {
+   "type": "stats",
+   "title": "Passed, but still costly",
+   "say": [
+    [
+     "guide",
+     "Almost every single bottle still passed. But at ten thousand bottles a day, that drift gives away thirty three kilos daily."
+    ]
+   ],
+   "mood": "shock",
+   "note": "Illustrative example from the post",
+   "stats": [
+    {
+     "value": "3.3 g",
+     "label": "extra in each bottle"
+    },
+    {
+     "value": "33 kg",
+     "label": "given away daily, at 10,000 bottles"
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "title": "Two different questions",
+   "say": [
+    [
+     "guide",
+     "In control means steady. Capable means good enough for your customer. A machine can be one and not the other."
+    ]
+   ],
+   "cards": [
+    {
+     "icon": "chart",
+     "title": "Control chart",
+     "text": "Has the process changed, and when?"
+    },
+    {
+     "icon": "target",
+     "title": "Capability",
+     "text": "Does it fit the customer's limits?"
+    },
+    {
+     "icon": "search",
+     "title": "Sudden change",
+     "text": "Go to the machine the same day"
+    },
+    {
+     "icon": "gear",
+     "title": "Too much spread",
+     "text": "A management decision, not blame"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Your homework this week",
+   "say": [
+    [
+     "owner",
+     "One measurement, one line. I can manage that before my morning coffee gets cold."
+    ]
+   ],
+   "mood": "happy",
+   "items": [
+    "Pick one measurement on one line",
+    "Sample 4 or 5 units every hour",
+    "Chart it and act on the signals"
+   ]
+  },
+  {
+   "type": "outro",
+   "title": "Catch it the day it happens.",
+   "say": [
+    [
+     "guide",
+     "Read the full post and try the free demo. Cheers to steady bottles and much calmer mornings!"
+    ]
+   ],
+   "mood": "happy"
+  }
+ ]
+}

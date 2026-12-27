@@ -1,0 +1,196 @@
+{
+ "owner": "eleni",
+ "youtube_title": "Will you run out of cash? A 90-day check for small businesses",
+ "description": "How simulating the next 90 days thousands of times shows your real chance of running short.",
+ "hashtags": [
+  "#smallbusiness",
+  "#cashflow",
+  "#finance"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "Will there be enough cash on payday?",
+   "mood": "think",
+   "say": [
+    [
+     "owner",
+     "I have 45 thousand euros in the bank. The forecast says we are fine. So why can't I sleep?"
+    ]
+   ]
+  },
+  {
+   "type": "pain",
+   "title": "Averages hide the bad day",
+   "items": [
+    {
+     "icon": "clock",
+     "text": "Customers who pay late"
+    },
+    {
+     "icon": "calendar",
+     "text": "Big payroll on a single day"
+    },
+    {
+     "icon": "warning",
+     "text": "A surprise repair bill"
+    }
+   ],
+   "mood": "sad",
+   "say": [
+    [
+     "guide",
+     "A forecast shows where the quarter ends, not the lowest point on the way there."
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "title": "Cash moves like a saw",
+   "values": [
+    45,
+    49,
+    54,
+    58,
+    36,
+    42,
+    47,
+    52,
+    28,
+    33,
+    38,
+    43,
+    46,
+    22
+   ],
+   "caption": "Cash balance over 90 days",
+   "labels": [
+    "Today",
+    "Day 45",
+    "Day 90"
+   ],
+   "note": "Illustrative example from the post",
+   "callout": "Each big drop is payday",
+   "say": [
+    [
+     "guide",
+     "Picture the next 90 days played 5 thousand times, with late payments and surprises."
+    ]
+   ]
+  },
+  {
+   "type": "stats",
+   "title": "The comfortable answer was wrong",
+   "stats": [
+    {
+     "value": "24%",
+     "label": "chance of going below zero"
+    },
+    {
+     "value": "€28k",
+     "label": "more cash needed to be 95 percent safe"
+    }
+   ],
+   "note": "Illustrative example from the post",
+   "mood": "shock",
+   "say": [
+    [
+     "guide",
+     "The simple forecast ends near 26 thousand. Yet in about one run in four, the account goes below zero."
+    ]
+   ]
+  },
+  {
+   "type": "bars",
+   "title": "Stress test the bad quarter",
+   "bars": [
+    {
+     "label": "As forecast",
+     "value": 24.3
+    },
+    {
+     "label": "Pay 7d late",
+     "value": 61.6,
+     "highlight": true
+    },
+    {
+     "label": "Costs up 10%",
+     "value": 67.7
+    },
+    {
+     "label": "Perfect storm",
+     "value": 99.3,
+     "bad": true
+    }
+   ],
+   "suffix": "%",
+   "note": "Illustrative example from the post",
+   "callout": "Chance of running short within 90 days",
+   "say": [
+    [
+     "guide",
+     "If customers pay just one week late, the risk of running short jumps from 24 to 62 percent."
+    ]
+   ]
+  },
+  {
+   "type": "cards",
+   "title": "What you now know",
+   "cards": [
+    {
+     "icon": "chart",
+     "title": "The odds",
+     "text": "A real chance of running short"
+    },
+    {
+     "icon": "calendar",
+     "title": "The pinch point",
+     "text": "The date your cash dips lowest"
+    },
+    {
+     "icon": "money",
+     "title": "The cushion",
+     "text": "How much cash is enough"
+    },
+    {
+     "icon": "phone",
+     "title": "Who to chase",
+     "text": "Late payers are a cash problem"
+    }
+   ],
+   "say": [
+    [
+     "guide",
+     "So you know how much cash to keep, which date is tight, and which invoices to chase."
+    ]
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Your homework this week",
+   "items": [
+    "List money in and out, with dates",
+    "Note how late customers really pay",
+    "Talk to your bank before the dip"
+   ],
+   "mood": "happy",
+   "say": [
+    [
+     "owner",
+     "Chase invoices before payday, not after. My phone is charged and I am smiling!"
+    ]
+   ]
+  },
+  {
+   "type": "outro",
+   "title": "Sleep better before payday.",
+   "mood": "happy",
+   "say": [
+    [
+     "guide",
+     "Read the full post and try the free demo. Cash surprises are best met early."
+    ]
+   ]
+  }
+ ]
+}

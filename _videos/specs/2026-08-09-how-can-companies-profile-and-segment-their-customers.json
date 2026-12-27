@@ -1,0 +1,169 @@
+{
+ "owner": "maria",
+ "youtube_title": "Who are your best customers, and who is about to leave?",
+ "description": "How customer profiling and segmentation turn your existing customer list into groups you can act on.",
+ "hashtags": [
+  "#smallbusiness",
+  "#customers",
+  "#marketing",
+  "#analytics"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "Do you know who is about to leave you?",
+   "say": [
+    [
+     "owner",
+     "I send everyone the same discount. Even the man who came once, to use my restroom."
+    ]
+   ],
+   "mood": "think"
+  },
+  {
+   "type": "pain",
+   "title": "One list, one email, one discount",
+   "say": [
+    [
+     "guide",
+     "Your best customer and a stranger get the same offer. Meanwhile, a big spender quietly drifts away."
+    ]
+   ],
+   "mood": "sad",
+   "items": [
+    {
+     "icon": "tag",
+     "text": "Discounts for people who would not buy"
+    },
+    {
+     "icon": "clock",
+     "text": "Good customers go quiet unnoticed"
+    },
+    {
+     "icon": "warning",
+     "text": "Bad data skews the averages"
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "title": "Three questions about every customer",
+   "say": [
+    [
+     "guide",
+     "Score how recently they bought, how often, and how much. Computers can also group similar customers for you."
+    ]
+   ],
+   "cards": [
+    {
+     "icon": "clock",
+     "title": "Recency",
+     "text": "Days since the last purchase"
+    },
+    {
+     "icon": "cart",
+     "title": "Frequency",
+     "text": "How many purchases"
+    },
+    {
+     "icon": "money",
+     "title": "Monetary",
+     "text": "Total money spent"
+    },
+    {
+     "icon": "people",
+     "title": "Segments",
+     "text": "Champions, At Risk, Hibernating"
+    }
+   ]
+  },
+  {
+   "type": "stats",
+   "title": "The quiet money",
+   "say": [
+    [
+     "guide",
+     "In this example, two hundred and fifty one big customers went quiet. Together they had spent about one point one million dollars."
+    ]
+   ],
+   "mood": "shock",
+   "note": "Illustrative example from the post",
+   "stats": [
+    {
+     "value": "251",
+     "label": "customers slipping away"
+    },
+    {
+     "value": "$1.11M",
+     "label": "their past spending"
+    },
+    {
+     "value": "65",
+     "label": "Champions, the best and freshest"
+    }
+   ],
+   "callout": "Win these back first"
+  },
+  {
+   "type": "bars",
+   "title": "Days since they last bought",
+   "say": [
+    [
+     "owner",
+     "So At Risk spends more than a Champion, but has not visited in six hundred days? I miss them already!"
+    ]
+   ],
+   "note": "Illustrative example from the post",
+   "bars": [
+    {
+     "label": "Champions",
+     "value": 57,
+     "highlight": true
+    },
+    {
+     "label": "At Risk",
+     "value": 601,
+     "bad": true
+    },
+    {
+     "label": "Can't Lose",
+     "value": 910,
+     "bad": true
+    },
+    {
+     "label": "Need Attn.",
+     "value": 1130,
+     "bad": true
+    }
+   ],
+   "callout": "Recency is your early warning"
+  },
+  {
+   "type": "checklist",
+   "title": "Your homework this week",
+   "say": [
+    [
+     "guide",
+     "Start with the data you already have. Clean it first, then repeat every quarter."
+    ]
+   ],
+   "mood": "happy",
+   "items": [
+    "Export customers, dates and spend",
+    "Fix bad records before counting",
+    "Win back big spenders gone quiet"
+   ]
+  },
+  {
+   "type": "outro",
+   "title": "Right offer. Right customer.",
+   "say": [
+    [
+     "guide",
+     "Read the full post and try the free demo. Your customers will notice you noticed."
+    ]
+   ],
+   "mood": "happy"
+  }
+ ]
+}

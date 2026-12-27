@@ -1,0 +1,164 @@
+{
+ "owner": "sam",
+ "youtube_title": "Are your orders arriving on time and in full? OTIF explained",
+ "description": "Measure delivery service the way your customers do, and see what each miss costs and why.",
+ "hashtags": [
+  "#smallbusiness",
+  "#logistics",
+  "#supplychain",
+  "#delivery"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "Did your customer get what you promised?",
+   "say": [
+    [
+     "owner",
+     "Our delivery is pretty good! My customer used different words. Several of them."
+    ]
+   ],
+   "mood": "shock"
+  },
+  {
+   "type": "pain",
+   "title": "Running on feelings",
+   "say": [
+    [
+     "guide",
+     "Pretty good is not a number, my friend. Your customer is counting, even if you are not."
+    ]
+   ],
+   "mood": "sad",
+   "items": [
+    {
+     "icon": "clock",
+     "text": "Orders arriving days late"
+    },
+    {
+     "icon": "box",
+     "text": "Boxes arriving half full"
+    },
+    {
+     "icon": "phone",
+     "text": "Blame game with the delivery company"
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "title": "On time, in full: the score",
+   "say": [
+    [
+     "guide",
+     "On time in full, or OTIF, counts each order line that arrived when promised, with the whole quantity."
+    ]
+   ],
+   "cards": [
+    {
+     "icon": "truck",
+     "title": "Warehouse or road?",
+     "text": "Did it leave late, or arrive late?"
+    },
+    {
+     "icon": "money",
+     "title": "Cost of misses",
+     "text": "Money value of every failed line"
+    },
+    {
+     "icon": "search",
+     "title": "Root causes",
+     "text": "Find the few causes that matter"
+    },
+    {
+     "icon": "star",
+     "title": "Carrier scorecard",
+     "text": "Delivery firm against its target"
+    }
+   ]
+  },
+  {
+   "type": "bars",
+   "title": "Where it goes wrong",
+   "say": [
+    [
+     "guide",
+     "In this example, the network reaches eighty eight point seven percent against a target of ninety three point three."
+    ]
+   ],
+   "note": "Illustrative example from the post",
+   "suffix": "%",
+   "bars": [
+    {
+     "label": "Rotterdam",
+     "value": 94.8,
+     "highlight": true
+    },
+    {
+     "label": "All sites",
+     "value": 88.7
+    },
+    {
+     "label": "Sao Paulo",
+     "value": 74.7,
+     "bad": true
+    }
+   ],
+   "callout": "Rotterdam target 95, Sao Paulo target 88"
+  },
+  {
+   "type": "donut",
+   "title": "Why orders fail",
+   "say": [
+    [
+     "owner",
+     "So four causes make up eighty percent of the money at risk? I cannot fix everything, but I can fight four things!"
+    ]
+   ],
+   "note": "Illustrative example from the post",
+   "center": "80%",
+   "slices": [
+    {
+     "label": "Stockouts and carrier delay",
+     "value": 56
+    },
+    {
+     "label": "Customs and damage",
+     "value": 24
+    },
+    {
+     "label": "Six other causes",
+     "value": 20
+    }
+   ],
+   "callout": "Each cause needs its own owner"
+  },
+  {
+   "type": "checklist",
+   "title": "Your homework this week",
+   "say": [
+    [
+     "guide",
+     "Agree what on time means before you count. Then check again every month."
+    ]
+   ],
+   "mood": "happy",
+   "items": [
+    "Export order lines with all the dates",
+    "Agree what counts as on time",
+    "Give each cause an owner"
+   ]
+  },
+  {
+   "type": "outro",
+   "title": "Walk in with a scorecard.",
+   "say": [
+    [
+     "guide",
+     "Read the full post and try the free demo. Your customers have been counting. Now you can too."
+    ]
+   ],
+   "mood": "happy"
+  }
+ ]
+}

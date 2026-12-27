@@ -1,0 +1,178 @@
+{
+ "owner": "nick",
+ "youtube_title": "Which suppliers can you really trust? A scorecard for SMEs",
+ "description": "Score suppliers on price, reliability and quality, spot risky categories and price a backup source.",
+ "hashtags": [
+  "#smallbusiness",
+  "#manufacturing",
+  "#suppliers"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "Is your cheapest supplier really cheap?",
+   "mood": "happy",
+   "say": [
+    [
+     "owner",
+     "My supplier is the cheapest and we have never had a real problem. Touch wood!"
+    ]
+   ]
+  },
+  {
+   "type": "pain",
+   "title": "Touching wood is not a plan",
+   "items": [
+    {
+     "icon": "warning",
+     "text": "One source for a key part"
+    },
+    {
+     "icon": "clock",
+     "text": "Lead times that swing wildly"
+    },
+    {
+     "icon": "box",
+     "text": "Faulty units and extra stock"
+    }
+   ],
+   "mood": "shock",
+   "say": [
+    [
+     "guide",
+     "Careful, I am the wood. A cheap price can hide faults, wild delivery times and one risky source."
+    ]
+   ]
+  },
+  {
+   "type": "cards",
+   "title": "One score per supplier",
+   "cards": [
+    {
+     "icon": "tag",
+     "title": "Price",
+     "text": "Against the cheapest in the category"
+    },
+    {
+     "icon": "truck",
+     "title": "Predictability",
+     "text": "How much delivery times swing"
+    },
+    {
+     "icon": "check",
+     "title": "Quality",
+     "text": "The share of defective units"
+    },
+    {
+     "icon": "target",
+     "title": "Tiers",
+     "text": "A preferred, B approved, C watch list"
+    }
+   ],
+   "say": [
+    [
+     "guide",
+     "A scorecard rates price, delivery predictability and quality, and you choose what matters most."
+    ]
+   ]
+  },
+  {
+   "type": "bars",
+   "title": "The true cost of cheap",
+   "bars": [
+    {
+     "label": "Price list",
+     "value": 20
+    },
+    {
+     "label": "With defects",
+     "value": 11,
+     "highlight": true
+    }
+   ],
+   "suffix": "%",
+   "note": "Illustrative example from the post",
+   "callout": "How much cheaper it really is",
+   "say": [
+    [
+     "guide",
+     "One supplier looked 20 percent cheaper. Count the faulty parts and it is only 11 percent cheaper."
+    ]
+   ]
+  },
+  {
+   "type": "stats",
+   "title": "Should you have a backup?",
+   "stats": [
+    {
+     "value": "15.4%",
+     "label": "outage risk of the main supplier"
+    },
+    {
+     "value": "3.9%",
+     "label": "risk where a backup pays off"
+    },
+    {
+     "value": "€124k",
+     "label": "saved a year with a backup"
+    }
+   ],
+   "note": "Illustrative example from the post",
+   "say": [
+    [
+     "guide",
+     "For electronic parts, a second source pays off above a 4 percent yearly outage risk. Here it is 15."
+    ]
+   ]
+  },
+  {
+   "type": "donut",
+   "title": "Not every category needs one",
+   "slices": [
+    {
+     "label": "Backup pays off",
+     "value": 5
+    },
+    {
+     "label": "Stay with one",
+     "value": 1
+    }
+   ],
+   "center": "5 of 6",
+   "note": "Illustrative example from the post",
+   "say": [
+    [
+     "guide",
+     "A backup paid off in five of six categories. In aluminium, managing it cost more than it saved."
+    ]
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Your homework this week",
+   "items": [
+    "List price, lead times and defects",
+    "Check your watch-list suppliers first",
+    "Trial a second source on key parts"
+   ],
+   "mood": "happy",
+   "say": [
+    [
+     "owner",
+     "Start with a small trial order from a backup. My cheap friend does not need to know yet."
+    ]
+   ]
+  },
+  {
+   "type": "outro",
+   "title": "Trust, backed by numbers.",
+   "mood": "happy",
+   "say": [
+    [
+     "guide",
+     "Read the full post and try the free demo before the bad month, not after it."
+    ]
+   ]
+  }
+ ]
+}

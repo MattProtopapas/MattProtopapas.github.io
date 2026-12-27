@@ -1,0 +1,19 @@
+{"owner": "sam",
+ "youtube_title": "Big company analytics for small businesses? Welcome to the blog",
+ "description": "A short welcome to the Matt Pro Analytics Blog: how AI and analytics can help companies make data-driven decisions.",
+ "hashtags": ["#smallbusiness", "#analytics", "#AI"],
+ "scenes": [
+  {"type": "hook", "title": "Is data only for the big companies?", "mood": "think",
+   "say": [["owner", "Big corporations have data teams. I have a laptop and a very old coffee machine."]]},
+  {"type": "pain", "title": "Sound familiar?",
+   "items": [{"icon": "factory", "text": "Data seems like a big-company thing"}, {"icon": "search", "text": "Not sure where AI really helps"}, {"icon": "warning", "text": "Data quality gets left for later"}],
+   "say": [["guide", "Good news. Small companies can use their data to make better decisions, just like large corporates do."]]},
+  {"type": "cards", "title": "What the blog will cover",
+   "cards": [{"icon": "bulb", "title": "AI tools", "text": "How they add to your analytical abilities"}, {"icon": "gear", "title": "Real use cases", "text": "Analytics on important business processes"}, {"icon": "people", "title": "SME decisions", "text": "Using your own data to decide better"}, {"icon": "check", "title": "Good data", "text": "Repositories, governance and quality"}],
+   "say": [["guide", "Expect AI tools, real business use cases, and help with deciding from your own data."], ["guide", "Plus how to store that data properly and keep it clean."]]},
+  {"type": "checklist", "title": "Your move this week",
+   "items": ["Read the welcome post", "Subscribe through the RSS feed", "Check back soon for more posts"], "mood": "happy",
+   "say": [["owner", "Subscribe and check back? Even I can manage that between two customers."]]},
+  {"type": "outro", "title": "Better decisions, from your own data.", "mood": "happy",
+   "say": [["guide", "Welcome to the Matt Pro Analytics Blog. Pull up a chair!"]]}
+ ]}

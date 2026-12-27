@@ -1,0 +1,195 @@
+{
+ "owner": "sam",
+ "youtube_title": "Did that discount actually work? A/B testing for small businesses",
+ "description": "How a split test shows whether a promotion really worked, and how sure you can be about it.",
+ "hashtags": [
+  "#smallbusiness",
+  "#marketing",
+  "#abtesting"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "Sales went up. Was it your discount?",
+   "mood": "happy",
+   "say": [
+    [
+     "owner",
+     "I sent a discount code and sales went up. I am a marketing genius! Right?"
+    ]
+   ]
+  },
+  {
+   "type": "pain",
+   "title": "Before and after can fool you",
+   "items": [
+    {
+     "icon": "calendar",
+     "text": "A busy week gets the credit"
+    },
+    {
+     "icon": "tag",
+     "text": "Discounts shrink each basket"
+    },
+    {
+     "icon": "warning",
+     "text": "Lucky days look like proof"
+    }
+   ],
+   "mood": "think",
+   "say": [
+    [
+     "guide",
+     "Maybe. Or maybe it was payday, the weather, or Black Friday doing all the work."
+    ]
+   ]
+  },
+  {
+   "type": "cards",
+   "title": "A fair test",
+   "cards": [
+    {
+     "icon": "people",
+     "title": "Split fairly",
+     "text": "Random halves, same calendar days"
+    },
+    {
+     "icon": "search",
+     "title": "Luck or real?",
+     "text": "A check for whether the gap is just noise"
+    },
+    {
+     "icon": "money",
+     "title": "Did it pay?",
+     "text": "Compare money per recipient, not just sales"
+    },
+    {
+     "icon": "target",
+     "title": "Size it first",
+     "text": "Know how many people you need"
+    }
+   ],
+   "say": [
+    [
+     "guide",
+     "Send half your list the usual email and half the discount, on the same days. That is an A B test."
+    ]
+   ]
+  },
+  {
+   "type": "bars",
+   "title": "More buyers, smaller baskets",
+   "bars": [
+    {
+     "label": "Usual email",
+     "value": 3.22
+    },
+    {
+     "label": "Discount",
+     "value": 4.05,
+     "highlight": true
+    }
+   ],
+   "suffix": "%",
+   "note": "Illustrative example from the post",
+   "callout": "Average order: €63 usual, €54 with discount",
+   "say": [
+    [
+     "guide",
+     "In this example the discount won more buyers, but each one spent about nine euros less."
+    ]
+   ]
+  },
+  {
+   "type": "stats",
+   "title": "Did it make money?",
+   "stats": [
+    {
+     "value": "+26%",
+     "label": "more conversions: unlikely to be luck"
+    },
+    {
+     "value": "+8%",
+     "label": "money per email: could be luck"
+    },
+    {
+     "value": "8,000",
+     "label": "people per group needed to confirm"
+    }
+   ],
+   "note": "Illustrative example from the post",
+   "mood": "think",
+   "say": [
+    [
+     "guide",
+     "Money per email rose 8 percent, but the test was too small to say whether that was real."
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "title": "No peeking!",
+   "values": [
+    0.2,
+    0.022,
+    0.2,
+    0.448,
+    0.2,
+    0.08,
+    0.026,
+    0.04,
+    0.104,
+    0.06,
+    0.045,
+    0.008,
+    0.02,
+    0.028
+   ],
+   "caption": "Chance score by day, under 0.05 passes",
+   "labels": [
+    "Day 1",
+    "Day 7",
+    "Day 14"
+   ],
+   "limits": [
+    0,
+    0.05
+   ],
+   "note": "Illustrative example from the post",
+   "callout": "It passed on 7 of 14 evenings",
+   "say": [
+    [
+     "guide",
+     "Check every evening and the verdict keeps flipping. Choose the sample size, then look once."
+    ]
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Before your next promotion",
+   "items": [
+    "Pick the money measure first",
+    "Split your list at random",
+    "Run two full weeks, then look once"
+   ],
+   "mood": "shock",
+   "say": [
+    [
+     "owner",
+     "Look only once? I check my sales before breakfast. This will be hard."
+    ]
+   ]
+  },
+  {
+   "type": "outro",
+   "title": "Know how sure you are.",
+   "mood": "happy",
+   "say": [
+    [
+     "guide",
+     "Read the full post and try the free demo before your next big sale."
+    ]
+   ]
+  }
+ ]
+}

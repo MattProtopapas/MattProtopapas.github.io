@@ -1,0 +1,159 @@
+{
+ "owner": "maria",
+ "youtube_title": "How should a small business set its prices and discounts?",
+ "description": "Price elasticity shows which products can take a price rise and which discounts really pay.",
+ "hashtags": [
+  "#smallbusiness",
+  "#pricing",
+  "#retail",
+  "#profit"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "Is your discount earning or giving away?",
+   "say": [
+    [
+     "owner",
+     "Twenty percent off always works! I think. I have never actually checked."
+    ]
+   ],
+   "mood": "think"
+  },
+  {
+   "type": "pain",
+   "title": "Pricing by habit",
+   "say": [
+    [
+     "guide",
+     "Cost plus a bit, or copy the shop down the road. It feels safe, but nobody knows how customers really react to a price."
+    ]
+   ],
+   "mood": "sad",
+   "items": [
+    {
+     "icon": "tag",
+     "text": "Cost plus forty percent, always"
+    },
+    {
+     "icon": "calendar",
+     "text": "Sales because it is the season"
+    },
+    {
+     "icon": "money",
+     "text": "Busy month, but less profit"
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "title": "Ask your sales history",
+   "say": [
+    [
+     "guide",
+     "Price elasticity is how much your sales move when the price moves. Judge it on profit after product cost."
+    ]
+   ],
+   "cards": [
+    {
+     "icon": "check",
+     "title": "Safe to raise",
+     "text": "Buyers barely react to a rise"
+    },
+    {
+     "icon": "scale",
+     "title": "Price-sensitive",
+     "text": "Buyers react strongly to price"
+    },
+    {
+     "icon": "search",
+     "title": "Not sure yet",
+     "text": "Run a small price test first"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "title": "20% off: does the discount pay?",
+   "say": [
+    [
+     "guide",
+     "To pay off, a discount must lift sales more than it needs to. Here, only the healthy margin product manages that."
+    ]
+   ],
+   "note": "Illustrative example from the post",
+   "callout": "It pays only if expected beats needed",
+   "columns": [
+    "Product",
+    "Sales needed",
+    "Sales expected"
+   ],
+   "rows": [
+    [
+     "47% margin",
+     "+73%",
+     "+102%"
+    ],
+    [
+     "24% margin",
+     "+509%",
+     "+99%"
+    ],
+    [
+     "Buyers barely care",
+     "+866%",
+     "+17%"
+    ]
+   ],
+   "highlight": 0
+  },
+  {
+   "type": "stats",
+   "title": "Most discounts did not pay",
+   "say": [
+    [
+     "guide",
+     "In this example, only nine of thirty seven products had any discount that made money."
+    ]
+   ],
+   "mood": "shock",
+   "note": "Illustrative example from the post",
+   "stats": [
+    {
+     "value": "9 of 37",
+     "label": "products where a discount pays"
+    },
+    {
+     "value": "+€6,800",
+     "label": "a week from 5% rises on 13 products"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Your homework this week",
+   "say": [
+    [
+     "owner",
+     "Small price tests first, giant sale banners later. My marker pen is disappointed."
+    ]
+   ],
+   "items": [
+    "Export 2 years of weekly prices and sales",
+    "Test a 5 to 10 percent rise on a few",
+    "Check each discount before you run it"
+   ]
+  },
+  {
+   "type": "outro",
+   "title": "Price with evidence.",
+   "say": [
+    [
+     "guide",
+     "Read the full post and try the free demo. Keep your margin. You earned every cent of it."
+    ]
+   ],
+   "mood": "happy"
+  }
+ ]
+}

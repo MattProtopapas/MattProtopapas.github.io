@@ -1,0 +1,187 @@
+{
+ "owner": "george",
+ "youtube_title": "How can a small business forecast demand for next month?",
+ "description": "Three simple forecasting methods, an honest test of each, and a smarter safety stock.",
+ "hashtags": [
+  "#smallbusiness",
+  "#forecasting",
+  "#inventory",
+  "#analytics"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "How much will you sell next month?",
+   "say": [
+    [
+     "owner",
+     "About the same as last month. Or more. Or less. I am very confident about one of these."
+    ]
+   ],
+   "mood": "think"
+  },
+  {
+   "type": "pain",
+   "title": "Ordering on a hunch",
+   "say": [
+    [
+     "guide",
+     "The order goes in weeks before the sales happen. A wrong guess means empty shelves or a sleepy pallet."
+    ]
+   ],
+   "mood": "sad",
+   "items": [
+    {
+     "icon": "cart",
+     "text": "Order whatever sold last month"
+    },
+    {
+     "icon": "warning",
+     "text": "Rush orders when you run out"
+    },
+    {
+     "icon": "box",
+     "text": "Extra stock sitting until spring"
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "title": "Three methods, one fair test",
+   "say": [
+    [
+     "guide",
+     "Try all three on each product. Hide the last thirteen weeks, then see which method guesses them best."
+    ]
+   ],
+   "cards": [
+    {
+     "icon": "calendar",
+     "title": "Same week last year",
+     "text": "Copy what happened a year ago"
+    },
+    {
+     "icon": "chart",
+     "title": "Moving average",
+     "text": "Average of the recent weeks"
+    },
+    {
+     "icon": "gear",
+     "title": "Holt-Winters",
+     "text": "Follows level, trend and seasons"
+    }
+   ]
+  },
+  {
+   "type": "bars",
+   "title": "No single winner",
+   "say": [
+    [
+     "guide",
+     "In this example, picking the best method for each product lowers the average error to about twenty six percent."
+    ]
+   ],
+   "note": "Illustrative example from the post",
+   "suffix": "%",
+   "bars": [
+    {
+     "label": "Average only",
+     "value": 36.8,
+     "bad": true
+    },
+    {
+     "label": "Holt only",
+     "value": 32.3
+    },
+    {
+     "label": "Best of each",
+     "value": 26.3,
+     "highlight": true
+    }
+   ],
+   "callout": "Average forecast error, lower is better"
+  },
+  {
+   "type": "table",
+   "title": "Can you trust the forecast?",
+   "say": [
+    [
+     "guide",
+     "Products are sorted into easy, moderate and hard. Also watch for a forecast that always runs high or low."
+    ]
+   ],
+   "note": "Illustrative example from the post",
+   "columns": [
+    "Group",
+    "Products",
+    "What to do"
+   ],
+   "rows": [
+    [
+     "Easy",
+     "3",
+     "Order from it"
+    ],
+    [
+     "Moderate",
+     "18",
+     "Add a buffer"
+    ],
+    [
+     "Hard",
+     "9",
+     "Use judgment"
+    ]
+   ],
+   "highlight": 0
+  },
+  {
+   "type": "stats",
+   "title": "A smaller safety cushion",
+   "say": [
+    [
+     "owner",
+     "Less spare stock, about forty six thousand euros worth? My warehouse can finally breathe!"
+    ]
+   ],
+   "mood": "happy",
+   "note": "Illustrative example from the post",
+   "stats": [
+    {
+     "value": "1,601",
+     "label": "fewer units of safety stock"
+    },
+    {
+     "value": "€46k",
+     "label": "less inventory, at list price"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Your homework this week",
+   "say": [
+    [
+     "guide",
+     "Note your promotions too. Your sales history cannot see them coming."
+    ]
+   ],
+   "items": [
+    "Export weekly sales for 2 to 3 years",
+    "Test on weeks the method has not seen",
+    "Check bias before you order"
+   ]
+  },
+  {
+   "type": "outro",
+   "title": "Know how sure you can be.",
+   "say": [
+    [
+     "guide",
+     "Read the full post and try the free demo. No crystal ball required."
+    ]
+   ],
+   "mood": "happy"
+  }
+ ]
+}
