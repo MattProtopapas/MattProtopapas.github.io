@@ -53,8 +53,8 @@ This repository — **[OTIF-3PL-Demo](https://github.com/MattProtopapas/OTIF-3PL
 ships with a full worked example. The scenario is a fictitious distributor of construction
 tools and consumables (anchors, drills, grinders, safety equipment), shipping from
 **six warehouses** — Atlanta, Dallas, São Paulo, Munich, Rotterdam and Singapore — through
-**five 3PL carriers**, over **twelve months**. The demo generates **870 sales orders
-(1,802 order lines)**, plus 400 inbound receipts and 700 cycle counts, the way this data
+**five 3PL carriers**, over **twelve months**. The demo generates **900 sales orders
+(1,802 order lines; 870 orders survive validation)**, plus 400 inbound receipts and 700 cycle counts, the way this data
 usually arrives from a WMS, TMS or ERP: as five separate flat files. Each warehouse gets
 its own performance profile and each carrier shifts the on-time probability of the lines
 it carries, so the results have a real story in them rather than uniform noise. And, as
@@ -65,8 +65,8 @@ The validation step rejected **214 of the 2,954 raw rows (7.2%)**, each with a s
 reason — negative quantities, deliveries dated before the shipment left, delivered
 quantities greater than shipped, unknown root-cause codes, duplicate keys, and order lines
 pointing at SKUs that had themselves been rejected from the product master. That last case
-is worth noticing: **master-data errors cascade**. Three bad product records took 94 order
-lines down with them, exactly as would happen in a real data load. What remained was
+is worth noticing: **master-data errors cascade**. Two bad product records took 68 order
+lines and 25 cycle counts down with them, exactly as would happen in a real data load. What remained was
 **1,660 clean order lines**, and this is what the executive summary computed from them
 looks like:
 
@@ -80,8 +80,9 @@ Read top to bottom, the sheet tells a coherent story before you open any other t
   92.6%**. The warehouses are getting goods out of the door on time; the goods are
   arriving late anyway. That gap is the carriers'.
 - **In-Full (95.1%) is further off its target than Fill Rate (96.9%).** In-Full counts
-  lines; Fill Rate counts units. When the line-based measure is worse, the short
-  shipments are many small ones rather than a few large ones.
+  lines; Fill Rate counts units. The line-based measure is always the stricter
+  one: a line that is 90% complete still counts as a miss. The units themselves are concentrated,
+  with the ten largest shortfalls making up 64% of everything that went missing.
 - **Shipment Accuracy — every line on the shipment left complete and on plan — is only
   89.3%.** Even a warehouse that ships on time is frequently shipping incomplete.
 - **Perfect Order Rate is 84.1%.** Add damage-free and documentation-complete to OTIF
@@ -136,8 +137,9 @@ dock capacity, pick errors, weather, order entry, customer refusals — share th
 The cross-tab against warehouse (further down the same tab) sharpens it further:
 
 - **São Paulo** owns 61 of the 187 failed lines — a third of the network's losses from
-  15% of its volume. Its failures are dominated by *dock capacity constraints* (13 of the
-  network's 23), *customs delays* (9 of 21) and *supplier inbound delays* (11 of 32). The
+  15% of its volume. Its failures are led by *dock capacity constraints* (13 of the
+  network's 23), *supplier inbound delays* (11 of 32), *carrier delays* (10 of 37) and
+  *customs delays* (9 of 21). The
   Receiving Efficiency tab confirms it: dock-to-stock 24.2 hours against a 20-hour
   target, only 75.6% of inbound trucks arriving on time, and inventory record accuracy of
   90.8% against a 96% target. The site is drowning on the *inbound* side and it is
@@ -147,7 +149,8 @@ The cross-tab against warehouse (further down the same tab) sharpens it further:
   replenishment conversation, not a warehouse or carrier one.
 - On the product side, a single SKU — a cut-protection glove — sits at **60.6% OTIF
   against a 90% target**, 310 units short, **€436k of value never delivered**: over a
-  third of the network's total not-delivered value, from one item, due to stockout.
+  third of the network's total not-delivered value, from one item. Just over half of it (€239k)
+  is stockouts and most of the rest (€149k) is damage in transit.
 
 ## And over time: is it getting better?
 
@@ -159,7 +162,7 @@ every month, and climbed out of *Off Target* into *At Risk* exactly once (March 
 month; it is a structural gap of roughly four to five points, twelve months running.
 São Paulo has not reached 90% in any single month. Rotterdam, by contrast, has posted
 100% in five of thirteen months. The trend view is what tells you that fixing the
-network number means fixing São Paulo and the Asia-Pacific carrier, not sending a
+network number means fixing São Paulo and PacRim's lanes, not sending a
 motivational email to everyone.
 
 ## The business impact, in real numbers
@@ -170,19 +173,19 @@ Put a cost on what the workbook found:
    **€1.25M never delivered** (1,570 units short) and **€1.53M delivered late**, an
    average of 8.2 days late. The first is revenue at direct risk; the second is revenue
    at risk of chargebacks, expedite fees, and quietly eroding customer relationships. On
-   total shipped value that's roughly one euro in eleven.
+   total ordered value that's roughly one euro in eleven.
 2. **Closing the 4.5-point OTIF gap is a concrete, bounded task.** Four causes explain
    80% of the loss; one warehouse explains a third of the failed lines; one carrier and
    one SKU each explain outsized shares of the late and short value. A small company
    cannot fix everything — but it can renegotiate or re-tender one carrier lane, put
-   safety stock on one glove SKU, and send someone to look at one dock.
+   safety stock on one glove SKU (which addresses its stockouts, though not its damage), and send someone to look at one dock.
 3. **The 3PL conversation changes.** "Your service has been slow" is an opinion.
-   "Your on-time rate on our Asia-Pacific lanes is 77.6% against the 91.4% in the
+   "Your on-time rate on our Singapore and São Paulo lanes is 77.6% against the 91.4% in the
    contract, max 24 days late, €494k of our customers' orders delivered late this year"
    is a scorecard — and the same scorecard shows two carriers *meeting* target, which
    is what makes the comparison fair.
 4. **The data-quality dividend.** 7.2% of the raw rows were unusable and every one was
-   rejected with a reason, including the cascade from three bad product records. A
+   rejected with a reason, including the cascade from two bad product records. A
    scorecard used to withhold payment from a 3PL had better be computed from data that
    would survive the 3PL's scrutiny.
 
@@ -250,12 +253,12 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-python generate_data.py --orders 900 --months 12 --error-rate 0.04 --seed 42   # step 1: five fake source files
+python generate_data.py --orders 900 --months 12 --error-rate 0.04 --seed 42 --end-date 2026-08-08   # step 1: five fake source files
 python validate_data.py                                                         # step 2: schema, cross-field and referential checks
 python analyze_otif.py                                                          # step 3: KPIs -> 18-tab Excel workbook
 ```
 
-Then open `output/otif_3pl_analysis.xlsx`. With `--seed 42` you'll get exactly the
+Then open `output/otif_3pl_analysis.xlsx`. With `--seed 42` and that end date you'll get exactly the
 numbers quoted in this post; the workbook committed to the repository was produced the
 same way, so you can also just browse it on GitHub without running anything.
 

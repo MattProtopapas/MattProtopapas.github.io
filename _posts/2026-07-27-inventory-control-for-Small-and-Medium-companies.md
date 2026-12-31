@@ -36,7 +36,7 @@ per item, and running some fairly simple math against them.
 | **Reduces stockouts** | Reorder points built from actual demand variability and supplier lead time catch shortages before they happen — not after. |
 | **Focuses limited attention** | ABC analysis tells you which 20% of SKUs drive 80% of your inventory value, so scarce management time goes where it matters most. |
 | **Lowers ordering & holding costs together** | EOQ finds the order quantity that minimizes the combined cost of placing orders and holding stock — not just one or the other. |
-| **Builds in a safety margin, deliberately** | Safety stock is sized to a chosen service level, so the buffer against demand spikes or late deliveries is a decision, not an accident. |
+| **Builds in a safety margin, deliberately** | Safety stock is sized to a chosen service level, so the buffer against demand spikes is a decision, not an accident. |
 | **Enables forecasting and budgeting** | Knowing reorder points and order quantities per SKU turns "we might need to order soon" into a plannable, budgetable cash outflow. |
 | **Supports data-driven purchasing decisions** | Replaces "we've always ordered this much" with numbers grounded in actual cost, demand, and lead-time data. |
 
@@ -48,11 +48,11 @@ lose a customer for good.
 ## A practical example
 
 Let's use a fictitious example. Say an SME distributes hardware components and carries
-200 different SKUs. Without any analysis, every SKU gets treated more or less the same:
+200 different SKUs, 190 of which have clean enough data to analyse. Without any analysis, every SKU gets treated more or less the same:
 the warehouse manager reorders "the usual amount" whenever stock looks low, for every
 item, regardless of how much money is actually tied up in it.
 
-With ABC analysis, the same 200 SKUs get sorted by **annual consumption value** (annual
+With ABC analysis, those 190 SKUs get sorted by **annual consumption value** (annual
 demand × unit cost) and classified by how much of the total value they represent:
 
 | Class | Items | % of SKUs | % of Consumption Value |
@@ -64,7 +64,7 @@ demand × unit cost) and classified by how much of the total value they represen
 The insight: **roughly half the SKUs (Class A) account for nearly 80% of the money tied up
 in inventory.** That's exactly where a warehouse manager's attention should go first —
 tighter monitoring, more frequent reviews, closer supplier relationships — while the
-Class C tail (a quarter of value, spread across a similar number of items) can be managed
+Class C tail (only 5% of the value, spread across a quarter of the SKUs) can be managed
 with looser, less time-consuming rules. Nobody needs to spend the same amount of care
 reviewing a $50/year fastener as a $2,000,000/year electronics component.
 
@@ -79,7 +79,9 @@ and *when*. That's where the per-item formulas come in:
   the savings.
 - **Safety stock** answers "how much buffer do we need?" based on how variable daily
   demand is and how long the supplier takes to deliver, tuned to a target service level
-  (e.g. 95% or 99% of demand covered without stockout).
+  (e.g. a 95% or 99% chance of getting through each replenishment cycle without a
+  stockout). The simple version used here covers variable demand only; if your suppliers'
+  lead times also vary, you need a larger buffer.
 - **Reorder point (ROP)** answers "at what stock level do we place the next order?" —
   expected demand during the lead time, plus that safety buffer.
 - **Min/Max levels** give simple operational thresholds: reorder at Min (the reorder
@@ -98,8 +100,8 @@ eyeballing stock levels.
 
 If inventory optimization analytics reveals that a meaningful share of Class B and C
 items are carrying far more safety stock than their actual demand variability and lead
-time justify — even a **10% reduction in excess stock** across those items frees up real
-cash: on $1M in average inventory, that's **$100,000** back on the balance sheet, without
+time justify — trimming that excess frees up real
+cash: if it lowers *total* inventory by **10%**, then on $1M that's **$100,000** back on the balance sheet, without
 cutting a single SKU or changing what's offered to customers.
 
 At the same time, tightening reorder points on the Class A items that actually drive
@@ -132,7 +134,7 @@ math itself follows the standard methods described on
 
 ### Downloading the code (no Git experience needed)
 
-Just download the code from the [Github repository](https://github.com/MattProtopapas/Inventory-Control-Demo), and ask your AI tool of choice (I used Claude) to generate a Python environment and the dependencies listed in `requirements.txt`. Then run `analysis.py`. Even if you want to do everything yourself, you don't need to know Git or the command line to get the code onto your computer:
+Just download the code from the [Github repository](https://github.com/MattProtopapas/Inventory-Control-Demo), and ask your AI tool of choice (I used Claude) to generate a Python environment and the dependencies listed in `requirements.txt`. Then run the three scripts listed below. Even if you want to do everything yourself, you don't need to know Git or the command line to get the code onto your computer:
 
 1. Go to the repository: **[github.com/MattProtopapas/Inventory-Control-Demo](https://github.com/MattProtopapas/Inventory-Control-Demo)**
 2. Click the green **`<> Code`** button near the top of the page.
@@ -186,7 +188,9 @@ Open that Excel file afterward to see the same kind of ABC breakdown and reorder
 described earlier in this post, calculated on the data you just generated. You can rerun
 `generate_data.py` with a different `--count`, `--error-rate`, or `--seed` to see how the
 results change with a different dataset — a useful way to build intuition for how ABC
-splits and reorder points respond to different demand and cost profiles.
+splits and reorder points respond to different demand and cost profiles. (The screenshots and
+figures in this post come from the `sample_results.xlsx` file in the repository, which was
+generated from a different random dataset, so your own numbers will differ.)
 
 Every script also accepts custom `--input`/`--output` paths, so once you're comfortable
 with the demo you can point `validate_data.py` straight at a real inventory export
@@ -234,8 +238,9 @@ immediately visible without having to scan every row.
 
 Reading a couple of rows from the sample above: **SKU-00126** ("Happy Shoulder
 Component," an Electronics item) is Class A, sitting at 214 units of current stock against
-a reorder point of 470 — it's flagged `TRUE` for reorder, with a recommended order of 29
-units (its EOQ). Just above it, **SKU-00184** ("Most Animal Bundle," Hardware) is also
+a reorder point of 470 — it's flagged `TRUE` for reorder, with a recommended order of 285
+units, enough to bring it back up to its max level of 499. (Ordering only its EOQ of 29 would
+leave it far below the reorder point.) Just above it, **SKU-00184** ("Most Animal Bundle," Hardware) is also
 Class A but sitting comfortably above its reorder point at 973 units against a threshold
 of 696 — no action needed yet. That's the entire point of the sheet: instead of checking
 every SKU manually, the highlighted rows tell a purchasing manager exactly which items

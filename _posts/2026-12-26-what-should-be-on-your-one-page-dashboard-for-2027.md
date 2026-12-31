@@ -155,8 +155,8 @@ week; it is a supplier problem.
 ![Control chart: on-time-in-full delivery — stable around 91% until early November, then a sharp drop to 85%](/assets/images/2026-12-26-kpi-chart-otif.png)
 
 OTIF held up through October — 90–92%, normal — and only broke in mid-November, falling to
-**84.5%** and then **85.2%**, well below its lower limit of **88.0%**. The stockout rate, in
-between, rose to **4.6%** against a centre of 3.2%.
+**84.5%** and then **85.2%**, well below its lower limit of **88.0%**. The stockout rate
+rose in the same weeks, to **4.6%** against a centre of 3.2%.
 
 That sequence is the point of the whole dashboard. A business watching only OTIF found out in
 mid-November. A business watching supplier on-time delivery saw it cross its lower limit in

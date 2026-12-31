@@ -37,7 +37,7 @@ a modest second source would pay for itself.
 | **One score per supplier, not a gut feeling** | Price, delivery predictability and quality are each scored 0–100 and weighted (40/30/30 by default, changeable). Every supplier gets a number and a tier: A preferred, B approved, C watch list. |
 | **Reliability is priced in** | The lead-time score uses *variability*, not the average: a supplier who always takes 30 days is better for planning than one who takes 20 days or 45. Variability is what forces you to hold extra stock. |
 | **The true cost of a cheap price** | The scorecard shows an effective unit cost that adds the cost of defects. A supplier that looks 20% cheaper on price can turn out only 11% cheaper once the faulty units are counted. |
-| **A map of where you are exposed** | Every purchased category gets a High / Medium / Low risk rating that compares your current supplier with the best alternative, and puts a euro figure on the expected yearly loss from disruption. |
+| **A map of where you are exposed** | Every purchased category gets a High / Medium / Low risk rating based on whether you have a single source, your current supplier's tier and its outage probability, shown next to the best alternative and a euro figure for the expected yearly loss from disruption. |
 | **A calculation for "should we have a second supplier?"** | Dual-sourcing is compared with single-sourcing on the total annual cost: purchase price, defects, safety stock, expected disruption loss and the yearly cost of managing a second supplier. |
 | **A break-even probability** | The yearly chance of an outage above which a second source pays for itself, per category — a number you can hold up against your own experience of how often things go wrong. |
 | **Bad data never reaches the scorecard** | A validation step rejects negative prices, out-of-range rates, blanks and duplicate IDs before scoring. |
@@ -78,8 +78,8 @@ The scores are simple, and worth spelling out:
   variability is the standard deviation divided by the average lead time.
 - **Defect score** = 100 × (1 − defect rate ÷ 8%), floored at zero.
 
-Eleven suppliers land in tier **A** (75 or above), ten in **B** and three in **C**. The
-tier-C suppliers are the interesting rows:
+Eleven suppliers land in tier **A** (75 or above), ten in **B** and three in **C**.
+Three rows are worth a closer look, one from tier C and two from tier B:
 
 - **Guzman, Hoffman and Baldwin** (electronic components, Italy) has the *best* price in
   its category — a price score of 100 — and the worst reliability. Its lead times vary
@@ -119,8 +119,8 @@ modest 2.2% and the expected loss only **€23,000**.
 Contrast that with **plastic housings**, which carries the largest spend (**€30.8
 million**) and the biggest expected disruption loss (**€425,000**) but is rated Medium and
 "maintain": the incumbent is tier A and scores 81.3, within a point of the best
-alternative. Risk is not the same as size. It is size multiplied by how far your supplier
-is from the alternatives. And in **packaging** the incumbent, James Group, is only a
+alternative. The rating is not about size: it looks at how
+dependable your current supplier is, so read it next to the euro columns, not instead of them. And in **packaging** the incumbent, James Group, is only a
 tier B but ranks **last of four** — a 20-point gap to the best — which the tool flags as
 "review".
 
@@ -152,8 +152,9 @@ pays for itself if the main supplier has even a **4%** chance of a serious outag
 year; this one is at **15%**, nearly four times the threshold. Fasteners is the
 opposite: the gap is thin (11.5% against 10.4%) and the saving is only about €5,000, so
 whether to bother is a judgement call. **Aluminium** says *stay single-source*: it is a
-small category (€1.3 million), the €15,000 cost of managing a second supplier is too large
-a share of it, and the disruption probability would need to be **41%** for it to pay.
+small category (€1.3 million) and the best backup is 19% more expensive, so splitting the
+volume would lose about €3,500 a year even if managing a second supplier cost nothing. With the
+€15,000 cost on top, the disruption probability would need to be **41%** for it to pay.
 
 In every category dual-sourcing roughly **halves the expected disruption loss** — in
 electronics, from about €345,000 to €184,000. That is what you are really buying: not a

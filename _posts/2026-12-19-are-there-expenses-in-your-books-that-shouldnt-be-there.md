@@ -133,7 +133,7 @@ one of those lines looks wrong; they are ordinary amounts to ordinary vendors. O
 pattern gives them away, and only when the ledger is cut the right way.
 
 One category, **IT & Software**, is *marginal* (MAD 0.012). That is a good example of what
-not to over-read: it is a smaller group with a few large, round-ish licence payments, and
+not to over-read: it is a smaller group, so its digits bounce around more by chance, and
 nothing was planted there. Marginal means "look if you have time"; nonconforming means "look".
 
 ## Test 3: payments just under the approval limit

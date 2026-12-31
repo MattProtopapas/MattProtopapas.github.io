@@ -146,6 +146,8 @@ The **Capacity Plan** tab re-runs the same jobs with different numbers of machin
 
 This is the table to show whoever is asking for investment. Going from **two machines to
 three** moves the workshop from "everything is late" to 93% on time — a transformation.
+(The table uses the critical-ratio rule throughout. With two machines a better choice of rule
+would soften the blow: shortest-processing-time would leave 18 late jobs rather than 50.)
 But going from **three to four** removes **three late jobs and about one hour of
 lateness**, at the price of a fleet one-third bigger, dropping utilization from 90% to 74%. On
 this evidence a fourth machine is hard to justify; an hour of overtime in a busy week is
@@ -160,7 +162,7 @@ Across the four weeks the workshop has **480 hours** of capacity and **412 hours
 work: **86%** — comfortable on average. But work is released in waves: week 1 brings
 **154.5 hours (129% of capacity)**, week 3 brings **135 (113%)**, and week 4 brings only
 **29 hours (24%)**. The schedule still works in this demo because jobs have different due
-dates and work can run ahead of its week, and the rule is good at getting the urgent
+dates and the overflow spills into the quieter weeks that follow, and the rule is good at getting the urgent
 jobs through. But it is the *peaks*, not the average, that make a workshop late — and the
 two weeks that exceed 100% are where a customer will be told "three weeks", not
 "two". The cheap fix is often upstream: agree delivery dates that respect the load,

@@ -66,7 +66,8 @@ with a stated reason: dates that don't exist (2024-11-99), negative unit sales, 
 sales that aren't numbers, blank or unknown SKU codes (the master has no SKU-999), a
 promotion flag of "maybe", and one duplicated SKU-week. Because a weekly series with holes
 in it can't be forecast, the **94 weeks** that belonged to real SKUs were filled by
-linear interpolation between their neighbours — and the number of filled weeks is reported
+linear interpolation between their neighbours. Filled weeks only complete the history: they
+are never used to score a forecast. And the number of filled weeks is reported
 per SKU in the league table, so a product whose history is partly made up is labelled as
 such. What remained is what every forecast in the workbook ran on:
 
@@ -81,18 +82,19 @@ result. The roll-up looks like this:
 Read across, the sheet answers the question an SME owner actually has — *can I trust
 this?* — before anyone opens the detailed tabs:
 
-- **Three SKUs (10%) are Easy**: the best method was within 15% of actual sales in a
-  typical week — 9.1% on average. These can be ordered from the forecast.
-- **Eighteen SKUs (60%), carrying 61% of the unit volume, are Moderate**: 15–30% error,
-  22.3% on average. Good enough to order from with a sensible safety stock, which is
+- **Four SKUs (13%) are Easy**: the best method was within 15% of actual sales in a
+  typical week — 9.9% on average. These can be ordered from the forecast.
+- **Seventeen SKUs (57%), carrying 58% of the unit volume, are Moderate**: 15–30% error,
+  22.2% on average. Good enough to order from with a sensible safety stock, which is
   exactly what the next-month tab computes.
-- **Nine SKUs (30%), carrying 24% of the volume, are Hard**: more than 30% error, 40.2%
+- **Nine SKUs (30%), carrying 24% of the volume, are Hard**: more than 30% error, 40.3%
   on average. The forecast is a starting point for these, not an answer.
-- **No single method wins.** Holt-Winters won 15 SKUs, the moving average 12, and the
-  seasonal naive 3. Had the demo used Holt-Winters for everything, the average error
-  across all 30 SKUs would have been 32.3%; the moving average for everything, 36.8%;
-  picking the best method *per SKU* brings it down to **26.3%**. The most sophisticated
-  method is the best one less than half the time.
+- **No single method wins.** Holt-Winters won 16 SKUs, the moving average 12, and the
+  seasonal naive 2. Had the demo used Holt-Winters for everything, the average error
+  across all 30 SKUs would have been 32.2%; the moving average for everything, 36.8%;
+  the best method *per SKU* scores **26.0%**. The most sophisticated method is the best one
+  only about half the time. (The 26.0% is a best case, because the winners were picked on the
+  same quarter they are scored on — more on that below.)
 
 ## Which method, for which product: the league table
 
@@ -104,9 +106,9 @@ scored on the same 13 weeks, and that is where the useful lessons are:
 
 **The winner is the method that matches the product's behaviour, not the cleverest one.**
 SKU-025 (*Source Great Set*) tops the table with a **5.0% MAPE from the moving average**,
-while Holt-Winters managed only 24.3% and the seasonal naive 18.9%. The product's demand
-had stepped down over the past year — the moving average of the last eight weeks followed
-it down, while both seasonal methods kept forecasting last year's higher level and
+while Holt-Winters managed only 24.3% and the seasonal naive 18.9%. This summer ran
+about 12% below the last one — the moving average of the last eight weeks picked up the lower
+level, while both seasonal methods kept forecasting something closer to last year's and
 over-shot by 20–34 units a week. SKU-001 (*Purpose Brother Box*), by contrast, the
 second-largest seller at 508 units a week, has a clear seasonal pattern and Holt-Winters
 tracked it to **11.7%**, beating the moving average (12.4%) and the seasonal naive
@@ -115,13 +117,14 @@ tracked it to **11.7%**, beating the moving average (12.4%) and the seasonal nai
 ![Chart: SKU-001 holdout weeks, actual vs the three methods — Holt-Winters follows the seasonal dip and recovery](/assets/images/2026-10-05-chart-sku-001-easy.png)
 
 **The moving average has a specific failure mode, and the table shows it.** SKU-030
-(*Everything Surface Bag*) posts a **109.6% MAPE for the moving average** against 25.1% for
+(*Everything Surface Bag*) posts a **103.5% MAPE for the moving average** against 12.5% for
 the seasonal naive. The eight-week window just before the holdout contained a single
 promotion week of 534 units, three times the normal level; the moving average absorbed it
 and forecast a flat 231 units a week into a quarter in which demand slid from 161 to 82.
-Its bias — **+106 units a week** — would have meant ordering nearly twice what was needed
+Its bias — **+102 units a week** — would have meant ordering nearly twice what was needed
 for three months. The seasonal naive, which simply looked at the same weeks a year
-earlier, followed the slide and finished the quarter with a bias of just +3 units a week.
+earlier, followed the slide and finished the quarter with a bias of just −9 units a week, caused
+by a single promotion week.
 
 **A good MAPE can hide a bias.** SKU-020 (*According Song Box*) is in the Moderate band with
 a respectable 15.4% MAPE from the moving average, yet its bias is **−17.9%**: the forecast
@@ -134,7 +137,7 @@ Twelve of the thirteen weeks are forecast to within a few dozen units; the week 
 week drags the whole quarter's bias negative. Whether that counts as a forecasting failure depends on
 whether the promotion was planned: if it was, the forecast should have been overridden
 for that week by whoever planned it. Across the whole holdout, the 20 promotion weeks
-were forecast with an average error of **48.7%**, against **25.1%** for ordinary weeks —
+were forecast with an average error of **49.0%**, against **24.6%** for ordinary weeks —
 which is the single best argument for keeping the promotion calendar next to the forecast.
 
 **The bias column is the one to read before ordering.** SKU-012 (*Mouth Play Tin*) has a
@@ -150,7 +153,7 @@ read the MAPE.
 This is the tab that connects back to the
 [inventory control](/2026/07/27/inventory-control-for-Small-and-Medium-companies/) post.
 For each SKU the winning method is re-fitted on the full three years and produces the
-next four weeks — **22,373 units across the 30 SKUs, roughly €1.02 million at list
+next four weeks — **22,370 units across the 30 SKUs, roughly €1.02 million at list
 price**. Then two safety stocks are computed side by side, both with the SKU's own lead
 time and target service level:
 
@@ -161,22 +164,25 @@ time and target service level:
   week-to-week swing, including the predictable seasonal ones, as risk. It is what the
   classic reorder-point formula uses when nobody has a forecast.
 
-Across all 30 SKUs the forecast-based safety stock is **6,464 units against 8,065** —
-**1,601 fewer units, a 19.9% reduction**, worth about **€46,000 less inventory** at list
-price (€328k against €374k). But the average hides where the saving actually comes from:
+Across all 30 SKUs the forecast-based safety stock is **6,456 units against 8,065** —
+**1,609 fewer units, a 20% reduction**, worth about **€47,000 less inventory** at list
+price (€327k against €374k). But the average hides where the saving actually comes from:
 
 | Forecastability | Safety stock from forecast error | Safety stock from demand std. dev. | Reduction |
 |---|---|---|---|
-| Easy (3 SKUs) | 296 units (€14.7k) | 701 units (€23.4k) | **−58%** |
-| Moderate (18 SKUs) | 4,022 units (€192.7k) | 4,851 units (€220.6k) | **−17%** |
-| Hard (9 SKUs) | 2,146 units (€120.7k) | 2,513 units (€130.0k) | **−15%** |
+| Easy (4 SKUs) | 511 units (€30.7k) | 1,073 units (€51.1k) | **−52%** |
+| Moderate (17 SKUs) | 3,795 units (€175.4k) | 4,479 units (€192.9k) | **−15%** |
+| Hard (9 SKUs) | 2,150 units (€120.9k) | 2,513 units (€130.0k) | **−14%** |
 
 The Easy products more than halve their buffer. SKU-025, the table-topper, needs **17
 units** of safety stock against **277** from the raw-variability formula — because its
-apparent volatility (a coefficient of variation of 0.71) was almost entirely the
-predictable step-down that the moving average followed. SKU-016 (*Offer Kind Bag*) drops
-from 215 to 31. SKU-014 (*Decide Sense Bottle*), a Hard SKU with a 61.9% MAPE, still
-halves its buffer from 572 to 275, because even a rough seasonal forecast explains a lot
+apparent volatility (a coefficient of variation of 0.71) comes almost entirely from a tall
+fourth-quarter peak, and the quarter being scored was a calm summer one. That is also the
+warning label on this whole table: **an error measured in July–September understates the
+buffer you need in November and December.** Seventeen units would be far too few for SKU-025's
+peak, so re-score on last year's Q4 before you cut anything ahead of it. SKU-016 (*Offer Kind Bag*) drops
+from 215 to 31. SKU-014 (*Decide Sense Bottle*), a Hard SKU with a 61.4% MAPE, still
+halves its buffer from 572 to 277, because even a rough seasonal forecast explains a lot
 of a strongly seasonal product's swing.
 
 And then there are the seven SKUs where **the forecast-based safety stock is higher** —
@@ -194,8 +200,8 @@ That is not a reason to distrust forecasting; it is the workbook telling you, ho
 that this product's demand is driven by something the sales history alone can't see —
 the promotion calendar, and whatever caused the July spike — and that until that is fed
 in, the forecast is not buying you any inventory reduction on this SKU. The three lumpy
-movers (SKU-010, SKU-013, SKU-023, each selling under 10 units a week) sit in the same
-category for a different reason: with up to 16.7% of weeks at zero sales, a percentage
+movers (SKU-010, SKU-013, SKU-023, each selling under 10 units a week) need care for a
+different reason. Only SKU-010's buffer comes out higher, but with up to 16.7% of weeks at zero sales, a percentage
 error is close to meaningless, and these products need an intermittent-demand method or
 a simple min/max rule rather than a weekly forecast.
 
@@ -203,19 +209,21 @@ a simple min/max rule rather than a weekly forecast.
 
 Put a cost on what the workbook found:
 
-1. **Picking the method per product beats picking one method for everything.** 26.3%
-   average error against 32.3% for the best single method. On 22,000 units a month, that
-   six-point gap is roughly 1,300 units a month ordered wrongly in one direction or the
-   other.
-2. **About €46,000 of safety stock, one-eighth of the buffer, can come out** simply by
+1. **Picking the method per product can help, but one quarter is not enough to pick it on.**
+   The per-product winners average 26.0% error against 32.2% for the best single method, but
+   that is with hindsight. When I chose each product's method on the *previous* quarter and
+   scored it on this one, the average error was about 37%, worse than using Holt-Winters for
+   everything. Score several quarters, and switch methods only where the same one keeps winning.
+2. **About €47,000 of safety stock, one-eighth of the buffer, can come out** simply by
    sizing it against forecast error rather than raw variability — and on the Easy
    products the buffer more than halves. That is working capital the
    [previous post](/2026/08/27/how-much-working-capital-should-be-tied-up-in-inventory/)
-   priced at the company's cost of capital, released without touching service levels.
-3. **Three products would have been systematically over-ordered by about a fifth every
-   week, and four under-ordered by a fifth to a half** — visible only in the bias column.
+   priced at the company's cost of capital, released without touching service levels
+   — as long as the errors you size it on include a peak season, as explained above.
+3. **Two products would have been systematically over-ordered by about a fifth every
+   week, and three under-ordered by a quarter to a half** — visible only in the bias column.
    Catching one of those before Q4 ordering pays for the whole exercise.
-4. **Promotion weeks were forecast twice as badly as ordinary weeks** (48.7% against 25.1%).
+4. **Promotion weeks were forecast twice as badly as ordinary weeks** (49.0% against 24.6%).
    A sales history knows nothing about next month's promotion; the person who planned it
    does. The forecast tells you exactly how much that person's input is worth.
 5. **The data-quality dividend.** 2% of the raw rows were unusable, and the validator's
@@ -291,17 +299,16 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-python generate_data.py --skus 30 --weeks 156 --error-rate 0.02 --seed 42   # step 1: fake SKU master + weekly sales
-python validate_data.py                                                     # step 2: schema checks, rejection report
-python forecast_demand.py                                                   # step 3: three methods -> 7-tab Excel workbook
+python generate_data.py --skus 30 --weeks 156 --error-rate 0.02 --seed 42 --end 2026-09-28   # step 1: fake SKU master + weekly sales
+python validate_data.py                                                                      # step 2: schema checks, rejection report
+python forecast_demand.py                                                                    # step 3: three methods -> 7-tab Excel workbook
 ```
 
-Then open `output/demand_forecast.xlsx`. With `--seed 42` you'll get exactly the numbers
-quoted in this post; the workbook committed to the repository was produced the same way,
-so you can also just browse it on GitHub without running anything. (One caveat: the
-generator dates the history to end on the most recent Monday, so if you run it later than
-the week this post was written the weeks will be labelled differently — the demand
-pattern and every score will be the same.)
+Then open `output/demand_forecast.xlsx`. With `--seed 42` and that `--end` date you'll get
+exactly the numbers quoted in this post; the workbook committed to the repository was produced the same way,
+so you can also just browse it on GitHub without running anything. (One caveat: without
+`--end` the generator dates the history to end on the most recent Monday, which shifts the
+seasons and the promotions relative to the holdout, so the numbers will be different.)
 
 Options worth playing with: `--skus` and `--weeks` change the size of the dataset;
 `--error-rate 0` gives a perfectly clean dataset (and an empty validation report); a
@@ -368,7 +375,7 @@ limits:
 - **The forecast only knows what the history knows.** A new product, a lost customer, a
   competitor's opening, or next month's promotion are invisible to every method here.
   The right use of the forecast is as the *baseline* that a human adjusts for the things
-  they know and the data doesn't — and the promotion-week error (48.7% against 25.1%)
+  they know and the data doesn't — and the promotion-week error (49.0% against 24.6%)
   is a measure of how much that adjustment is worth.
 - **One holdout quarter is one sample.** Thirteen weeks is enough to tell Easy from
   Hard and to catch a gross bias; it is not enough to be sure that a 15.4% MAPE is
@@ -378,8 +385,8 @@ limits:
   forecast at three has a 50% error. For the lumpy movers, read MAE (units) and the
   share of zero weeks, and use a min/max rule or an intermittent-demand method rather
   than a weekly forecast.
-- **Holt-Winters needs two full seasons.** With less than 104 weeks of history it falls
-  back to the moving average — and even with three years, a 52-week seasonal pattern is
+- **Holt-Winters needs two full seasons.** It needs 104 weeks *before* the held-back quarter, so 117
+  in all; with less it falls back to the moving average — and even with three years, a 52-week seasonal pattern is
   being learned from three examples of each week. Treat its seasonal shape as
   approximate.
 - **Safety stock from forecast error assumes the error is roughly normal and stable.**

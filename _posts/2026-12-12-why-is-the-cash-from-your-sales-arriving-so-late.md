@@ -33,7 +33,7 @@ profiles**, and a **prioritised dunning list**.
 | **Where the money is stuck** | The ageing table groups open invoices by how far past due they are. An invoice 90 days overdue is a very different problem from one 9 days overdue. |
 | **How well you are collecting** | The collection effectiveness index measures what share of the collectable cash was actually collected over the last quarter. |
 | **Customers by behaviour, not by reputation** | Every customer's real payment history — average days late, share paid late, spread — and a class: reliable, slow or chronic. |
-| **A list to start calling on Monday** | Every overdue invoice ranked by amount and age, with the cumulative share of overdue cash, so you can see how few calls recover most of it. |
+| **A list to start calling on Monday** | Every overdue invoice ranked by amount and age, with the cumulative share of overdue cash, so you can see how few customers hold most of it. |
 | **A cost for lateness** | What late payment costs you in financing, invoice by invoice and customer by customer. |
 
 ## A practical example, using this repo's own results
@@ -91,11 +91,13 @@ DSO is a number to watch over time. The **DSO Trend** tab calculates it every 30
 ![DSO Trend chart: DSO against best-possible DSO every 30 days since May 2025 — the gap between the two lines is the lateness](/assets/images/2026-12-12-recv-dso-trend.png)
 
 The bottom line is the floor set by payment terms; it stays mostly between **40 and 48 days**
-and jumps only when large invoices happen to fall due together. The top line is the real DSO. Eighteen months
+and jumps when a batch of large invoices has just been sent out. The top line is the real DSO. Eighteen months
 ago it was **50 days**; now it is **63**. The gap between the lines — the lateness — has
-roughly doubled over that time, from about 9 days to 15. Nothing in the terms changed; the
-customers just got slower, and nobody noticed because each month was only a little worse than
-the last.
+grown from about 9 days to 15 over that time, bouncing up and down from month to month. So
+roughly 6 of the 13 extra days are lateness; the other 7 are recent invoices that are not due
+yet. And the typical customer did not get slower: the average delay on paid invoices barely
+changed. More than half of the extra lateness is a small pile of old invoices that were never
+paid at all — which is exactly what the next table shows.
 
 ## Where the money is stuck: the ageing table
 
@@ -159,7 +161,7 @@ an action:
 ![Dunning List tab: the 20 highest-priority overdue invoices with amount, days overdue, bucket, priority score, cumulative share of overdue cash and suggested action](/assets/images/2026-12-12-recv-dunning.png)
 
 The column to read is **cumulative cash %**. There are **41** overdue invoices, but **20** of
-them — under half — cover more than half of the overdue cash. The first eleven are all more
+them — under half — cover more than half of the overdue cash, and just five customers owe all 20. The first eleven are all more
 than 90 days overdue and all belong to the three chronic customers above. That is the shape of
 almost every receivables problem: a long list of small items, and a short list of large ones
 that matter.
@@ -184,9 +186,10 @@ Put a number on what the workbook found:
 1. **€172,403 of cash is overdue** — 23% of everything customers owe.
 2. **15 of the 63 days of DSO are lateness, not terms.** That is the part a collections
    routine can win back.
-3. **DSO has risen from 50 to 63 days in eighteen months,** with no change in terms.
+3. **DSO has risen from 50 to 63 days in eighteen months.** About half of that is lateness,
+   and most of the lateness is old invoices nobody has resolved.
 4. **One customer holds 41% of the overdue cash,** and three hold 70%.
-5. **20 phone calls recover half** of the overdue balance.
+5. **Five customers owe half** of the overdue balance, on 20 invoices. That is five phone calls.
 6. **€44,388 is more than 90 days overdue,** and a good part of it may never be collected.
 7. **Lateness costs real money:** about €21,000 of financing over two years on invoices
    already paid.
@@ -317,5 +320,5 @@ limits:
 None of that diminishes the core value. The invoice data already exists; DSO and an ageing
 table take minutes to build; the dunning list is a sort. What it changes is not that you know
 some customers pay late, but that you know *how much* cash it traps, *who* holds most of it,
-and *which twenty calls* to make first — **before** the year-end, when it still has time to
+and *which few customers* to call first — **before** the year-end, when it still has time to
 reach the bank.

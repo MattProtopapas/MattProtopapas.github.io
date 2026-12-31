@@ -49,10 +49,10 @@ validates, optimizes, and reports the results.
 
 Before anything is optimized, every single observation is checked: **6,048 daily prices**
 (all pass — prices are reconstructed from clean returns, so they're always valid) and
-**6,029 daily returns**, of which **41 (0.68%) fail validation** — implausible one-day
+**6,048 daily returns**, of which **60 (0.99%) fail validation** — implausible one-day
 moves and missing values, injected on purpose — and are automatically excluded before the
 expected returns and covariance matrix are estimated. Across both checks combined, that's
-**12,077 observations checked, 99.66% passing**. This mirrors exactly the role the Data
+**12,096 observations checked, 99.50% passing**. This mirrors exactly the role the Data
 Quality tab played in the [market basket analysis demo](/2026/08/03/how-can-a-small-company-use-market-basket-analysis/):
 catch bad data before it silently distorts the model, rather than after.
 
@@ -69,14 +69,14 @@ the **true** parameters used to generate the data and the **sample** parameters 
 estimated from it — something you'd never get to see with real market data, where the
 "true" expected return is unknowable. The gap between the two columns is the whole point:
 
-- **ASSET_06** was generated with a true annual return of **15.68%** — one of the best
+- **ASSET_06** was generated with a true annual return of **15.68%** — the highest
   in the universe — but its *sample* return, estimated from three years of simulated
-  daily data, comes out at **-21.24%**. A three-year backward-looking window said this
-  was one of the worst assets to hold, when it was actually one of the best.
+  daily data, comes out at **-1.56%**. A three-year backward-looking window said this
+  was one of the worst assets to hold, when it was actually the best.
 - **ASSET_02** shows the same pattern in miniature: true return **8.71%**, sample return
-  **-10.79%**.
-- **ASSET_05** swings the other way — a true return of just **4.22%**, but a sample
-  return of **24.42%**, making a mediocre asset look like a star.
+  **-2.31%**.
+- **ASSET_04** swings the other way — a true return of **12.07%**, below the middle of the
+  pack, but a sample return of **43.74%**, making an ordinary asset look like a star.
 
 None of this is a bug in the demo; it's the point the [README is explicit about](https://github.com/MattProtopapas/Markowitz-Portfolio-Optimization-Demo#a-note-on-realism-why-results-can-look-noisy):
 with realistic annual volatility (15-36% here) and only a few years of daily history, the
@@ -103,9 +103,11 @@ achievable at each one — and marks two specific portfolios on it:
 
 Every diamond on the chart above is a single asset held on its own; every dot along the
 curve is a diversified combination. The chart makes the core promise of Markowitz's
-framework visible at a glance: **every individual asset sits below and to the right of
-the frontier** — for the same risk as any single asset, some combination of the full set
-does better, and for the same return, some combination does it more safely. That gap
+framework visible at a glance: **every individual asset but one sits below and to the
+right of the frontier** — for the same risk, some combination of the full set does better,
+and for the same return, some combination does it more safely. (The exception is the asset
+with the highest sample return, ASSET_04: with no borrowing or short selling, the only way
+to reach that return is to hold it alone, so it is the frontier's top end.) That gap
 between "one asset" and "the frontier" *is* the value diversification adds, made visible
 instead of assumed.
 
@@ -117,23 +119,24 @@ Reading the two portfolios side by side:
 
 | | Minimum Variance | Maximum Sharpe |
 |---|---|---|
-| Expected return | 13.76% | 16.01% |
-| Volatility | 3.68% | 4.02% |
-| Sharpe ratio | 3.19 | 3.48 |
+| Expected return | 12.38% | 14.56% |
+| Volatility | 3.67% | 4.03% |
+| Sharpe ratio | 2.83 | 3.11 |
 
-Moving from the safest possible portfolio to the Maximum Sharpe portfolio costs **0.34
-percentage points of extra volatility** and buys **2.25 percentage points of extra
+Moving from the safest possible portfolio to the Maximum Sharpe portfolio costs **0.37
+percentage points of extra volatility** and buys **2.18 percentage points of extra
 expected return** — a trade most investors would take without hesitation, and one that's
 only visible because the whole frontier was mapped rather than a single "safe" allocation
 picked by feel.
 
 The weights are just as informative as the headline numbers. **ASSET_05** — despite
-having the *fourth-highest sample return* out of all 8 assets (24.42%, from the table
-above, ahead of half the universe) — gets a weight of **exactly 0% in both portfolios**. On its own that number looks
-like a screening error; it isn't. What matters to a mean-variance optimizer isn't an
+having the *fourth-highest sample return* out of all 8 assets (5.13%, from the table
+above, ahead of half the universe) — gets a weight of **exactly 0% in both portfolios**, while
+**ASSET_01**, whose sample return is slightly *negative* (-0.35%), gets 14.9% and 9.1%. On
+their own those numbers look like a screening error; they aren't. What matters to a mean-variance optimizer isn't an
 asset's return in isolation, it's the return it contributes *net of the risk it adds and
 the diversification it takes away* — and ASSET_05's volatility and correlation with the
-rest of the universe make it a net drag on the portfolio despite the attractive headline
+rest of the universe make it a net drag on the portfolio despite its better headline
 number. That's a genuinely counter-intuitive, easy-to-miss conclusion that gut-feel
 allocation — which tends to chase the asset with the best recent return — would almost
 certainly get wrong.
@@ -149,8 +152,8 @@ certainly get wrong.
    in a real feed are more common than they look, and they skew a covariance matrix badly
    if they slip through.
 4. On the **Asset Statistics** tab, treat a very high sample return with suspicion,
-   especially over a short history — it's exactly the pattern that produced ASSET_05's
-   counter-intuitive zero weight above.
+   especially over a short history — ASSET_04's 43.74% above came from a true return of
+   just 12.07%.
 5. Pick a point on the **Efficient Frontier**, not necessarily Max-Sharpe by default —
    the right point depends on how much volatility you can actually tolerate, which is a
    personal or business constraint the optimizer doesn't know on its own.
@@ -162,7 +165,7 @@ certainly get wrong.
 To make this concrete, this repository — **[Markowitz-Portfolio-Optimization-Demo](https://github.com/MattProtopapas/Markowitz-Portfolio-Optimization-Demo)**
 — is a small, self-contained, open-source demo. It:
 
-1. Generates (or accepts your own) asset price/return data.
+1. Generates synthetic asset price/return data.
 2. Validates every single observation against pydantic schemas — out-of-range returns,
    non-positive prices, missing values — so bad source data is caught and dropped with a
    clear report, rather than silently corrupting the results.

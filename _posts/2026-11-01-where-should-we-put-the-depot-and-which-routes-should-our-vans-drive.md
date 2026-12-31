@@ -114,8 +114,12 @@ useful to know. It says the lever for cost is not squeezing drivers' hours; it i
 cleanly the daily load packs into vehicles.
 
 A word on the arithmetic of that. 598 units divided by a 100-unit vehicle is 5.98, so
-six vehicles would need to leave **99.7% full** — not realistic with 38 separate drop
-sizes. Seven is the right answer for this load. But the **vehicle-and-driver cost is
+six vehicles would need to leave **99.7% full** — almost no slack with 38 separate drop
+sizes. The tool's method finds a seven-vehicle plan. As a check I also ran a much longer
+search, and it did find six-vehicle plans (every van 99–100% full, about 303 km a day) that
+would bring the total to roughly €269,000 a year, 10% less. They leave two units of spare
+capacity across the whole fleet, so one larger order breaks them, but they show the seventh
+vehicle is worth questioning. The **vehicle-and-driver cost is
 €210,000 a year, 81% of the transport bill**, against only €49,000 for fuel and running
 costs. A day with a few more or fewer units of demand can tip the plan from seven vehicles
 to eight, which is why capacity — a 120-unit van, or a smaller delivery window for a
@@ -157,8 +161,8 @@ Put a cost on what the workbook found:
    optimizing and start negotiating.
 4. **A second depot would cost about €29,000 a year more**, not less, on this network.
 5. **Vehicle cost, not fuel, is the real lever.** 81% of the transport bill is the
-   vehicle-and-driver day rate; the half-empty vehicle on route R06 is the most expensive
-   line on the plan.
+   vehicle-and-driver day rate; the 40%-full vehicle on route R06 is the most expensive
+   on the plan per unit delivered (€3.30).
 6. **The data-quality dividend.** Two customers were dropped because of corrupted records.
    A plan built on an unvalidated list silently misses them.
 
@@ -275,9 +279,10 @@ useful within real limits:
   approximate roads, and a flat 30 km/h. Real routes have one-way streets, rivers and
   rush hours. For a real decision, replace the distance matrix with one from a routing
   service.
-- **The routes are very good, not provably the best.** The method — merging routes where
+- **The routes are good, not provably the best.** The method — merging routes where
   it saves the most distance, then removing crossing legs within each route — is a
-  well-known heuristic, typically within a few percent of the optimum. Treat the plan as
+  well-known heuristic. It usually gets close on distance, but it can miss a plan with one
+  vehicle fewer when the vans are nearly full, as it does here. Treat the plan as
   a strong starting point, not a certificate.
 - **Delivery windows and driver rules are missing.** There are no customer opening hours,
   mixed vehicle sizes, break rules or return loads. Each would make the real plan costlier

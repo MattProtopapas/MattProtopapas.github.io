@@ -187,7 +187,7 @@ it does is free *space*, and the useful question is what that space should hold 
 
 The **Mix Optimization** tab answers it. It maximizes the total margin the range earns,
 where the margin per unit is the contribution minus the overhead that really moves with
-activity — the handling pool, which works out at about **€0.72 per handling minute**. Space
+activity — the handling pool, which works out at about **€0.71 per handling minute**. Space
 and general overhead stay fixed, because space is the limit itself. The constraint is simple:
 use no more space than today. Each product can grow up to its demand ceiling, products with a
 positive margin keep at least **30%** of today's volume (customers notice when things
@@ -210,7 +210,7 @@ handling overhead each unit causes. The verdicts follow:
 - **Grow 29 products** towards their demand ceilings, starting with the ones that earn the
   most per unit of space.
 
-The result: the same space, the same overhead, and **€350,430** more margin a year — about
+The result: the same space, the same rent and general overhead, and **€350,430** more margin a year — about
 **29%** more than today's €1.19 million profit.
 
 There is a subtle lesson in **Bisque Chew Toy**. It loses money after overhead, yet the

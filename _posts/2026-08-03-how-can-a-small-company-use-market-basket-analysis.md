@@ -46,18 +46,18 @@ system already has, and neither requires spending a cent on advertising to test.
 ## A practical example, using this repo's own results
 
 Unlike a purely hypothetical example, this repository ships with a full worked one. Its
-demo dataset simulates six months of a small grocery store: **3,000 transactions, 8,236
-line items across 30 products, and $51,866 in total sales** (an average basket of
-$17.29, about 2.7 items each). Running the Apriori algorithm against those 3,000 baskets
-surfaced **71 association rules**. Here are five of them, ranked by lift:
+demo dataset simulates six months of a small grocery store: **3,000 transactions, 8,265
+line items across 30 products, and $51,983 in total sales** (an average basket of
+$17.33, about 2.8 items each). Running the Apriori algorithm against those 3,000 baskets
+surfaced **70 association rules**. Here are five of them, ranked by lift:
 
 | Products found together | Support (share of all baskets) | Confidence | Lift |
 |---|---|---|---|
-| Butter + Jam → Bread | 2.4% | 100% | 10.9 |
-| Diapers ↔ Baby Wipes | 6.6% | 69–86%, depending on direction | 9.0 |
-| Pasta ↔ Tomato Sauce | 6.0% | 65–86%, depending on direction | 9.3 |
-| Bread ↔ Butter | 5.3% | 58–82%, depending on direction | 8.9 |
-| Beer → Chips | 4.6% | 36–43%, depending on direction | 3.3 |
+| Butter + Jam → Bread | 2.5% | 100% | 11.0 |
+| Pasta ↔ Tomato Sauce | 5.9% | 64–86%, depending on direction | 9.3 |
+| Diapers ↔ Baby Wipes | 6.6% | 69–87%, depending on direction | 9.0 |
+| Bread ↔ Butter | 5.4% | 60–82%, depending on direction | 9.0 |
+| Beer ↔ Chips | 4.7% | 35–43%, depending on direction | 3.3 |
 
 A few of these are intuitive (bread and butter), one is a little less obvious until you
 think about it (a parent stocking up on diapers and wipes also reaches for a beer more
@@ -71,7 +71,7 @@ It's worth understanding these three metrics, because they're what stop this fro
 just "vibes with a spreadsheet attached."
 
 - **Support** — how common is this combination, across *all* baskets? Butter+Jam→Bread
-  has support of 2.4%, meaning it shows up in roughly 1 in 40 baskets. Low support means
+  has support of 2.5%, meaning it shows up in roughly 1 in 40 baskets. Low support means
   a real but niche pattern; it may not be worth rearranging a shelf for.
 - **Confidence** — of the baskets that already contain the first item(s), what fraction
   also contain the second? Butter+Jam→Bread has confidence of 100%: *every* basket in
@@ -79,7 +79,7 @@ just "vibes with a spreadsheet attached."
   how reliable the rule is as a prediction.
 - **Lift** — is this association *real*, or just because one of the items is popular
   anyway? Lift compares the confidence to how often the second item shows up on its own.
-  A lift of 10.9 means butter-and-jam baskets are **almost 11 times more likely** to
+  A lift of 11.0 means butter-and-jam baskets are **11 times more likely** to
   contain bread than an average basket — a strong, genuine relationship, not a coincidence
   of bread being a common item.
 
@@ -90,17 +90,18 @@ statistically real but commercially too rare to build a promotion around.
 
 ## The business impact, in real numbers
 
-Take the diapers/baby-wipes rule above. In the demo dataset, 284 of the 3,000 baskets
-(9.5%) contain diapers. Of those, 197 (69.4%) also contain baby wipes — but 87 diaper
+Take the diapers/baby-wipes rule above. In the demo dataset, 290 of the 3,000 baskets
+(9.7%) contain diapers. Of those, 199 (68.6%) also contain baby wipes — but 91 diaper
 baskets *don't*. That's despite this being one of the strongest patterns in the entire
 dataset (lift 9.0): buying diapers makes buying wipes nine times more likely than chance,
 and yet nearly a third of diaper-buyers still walk past the wipes.
 
-We also know the *ceiling* is achievable, because it already happens in the other
-direction: baby-wipe buyers pick up diapers 85.7% of the time. If a simple shelf
+For an illustrative target, look at the rule in the other direction: baby-wipe buyers pick up
+diapers 86.5% of the time. That is not proof that diaper buyers would respond the same way,
+but it is a reasonable yardstick for a test. If a simple shelf
 placement or checkout-screen prompt closed even half that gap — nudging the diaper→wipes
-attach rate from 69% to around 78% — that's roughly 23 additional wipe purchases across
-six months of this store's data, worth around $115 at $4.99 a pack.
+attach rate from 69% to around 78% — that's roughly 26 additional wipe purchases across
+six months of this store's data, worth around $130 at $4.99 a pack.
 
 On the small scale of this demo dataset, that's a modest number on its own. But three
 things make it bigger in practice:
@@ -108,7 +109,7 @@ things make it bigger in practice:
 1. **A real SME does more volume than this demo.** Scale the transaction count up 5–10x
    (still a modest local shop, not a chain) and the same percentage-point improvement
    scales with it.
-2. **This is one rule out of 71.** Bread/butter/jam, pasta/sauce, cereal/milk, and
+2. **This is one rule out of 70.** Bread/butter/jam, pasta/sauce, cereal/milk, and
    beer/chips/salsa are all separate, simultaneous opportunities in the same dataset — the
    value isn't one bundle, it's dozens of small nudges across the whole catalog, all
    found from data you already have.
@@ -204,7 +205,7 @@ the pipeline described above.
 
 These are the inputs. **Products** is the catalog (30 items: product ID, name,
 category, unit price). **Transactions** is the line-item detail — one row per product
-per sale, 8,236 rows in the demo. **Baskets** is the same data reshaped one row per
+per sale, 8,265 rows in the demo. **Baskets** is the same data reshaped one row per
 transaction, with items comma-joined (`Bananas, Chicken Breast, Lettuce, Rice`) — this is
 the actual input the analysis reads.
 
@@ -225,9 +226,9 @@ source data is far more common than people expect.
 
 This is the payoff: every association rule found, sorted by lift, with support and
 confidence alongside it. Reading the top row from the demo — **Butter, Jam → Bread**,
-support 2.4%, confidence 100%, lift 10.9 — means this exact combination shows up in 1 of
+support 2.5%, confidence 100%, lift 11.0 — means this exact combination shows up in 1 of
 every 40 baskets, every basket with both butter and jam also had bread, and bread is
-almost 11 times more likely to appear alongside butter-and-jam than in an average basket.
+11 times more likely to appear alongside butter-and-jam than in an average basket.
 That's a rule worth acting on; a rule with support of 0.1% and no clear business
 rationale, even with a high lift, usually isn't.
 

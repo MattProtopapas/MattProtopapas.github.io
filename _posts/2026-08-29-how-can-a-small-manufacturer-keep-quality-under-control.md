@@ -64,16 +64,17 @@ where it was planted:
 
 The **X-bar chart** plots each hourly subgroup's mean against control limits computed
 from the process's own history (`X̿ ± A2 × R̄` — here a center line of 499.91 g with
-limits at 497.14 g and 502.69 g). For thirteen days the process bounces around inside
-the limits — that's normal variation, and the correct response to it is to *leave the
-machine alone*. Then on **August 24, four subgroup means land between 502.9 g and
+limits at 497.16 g and 502.67 g). For fourteen days the process bounces around inside
+the limits, apart from one hourly mean on August 14 that dips just below the lower one
+(497.04 g): worth a quick look, but nothing around it follows. The rest is normal variation,
+and the correct response to it is to *leave the machine alone*. Then on **August 24, four subgroup means land between 502.9 g and
 503.8 g — all beyond the upper control limit**. That's not a bad day; that's a
 different process. Someone should walk to the filler *that morning*.
 
-Here's the part worth pausing on: **almost every bottle filled during that drift
-still passed the ±6 g spec.** A bottle at 503.5 g is comfortably inside 494–506. A
-plant relying on spec-checking alone would have shipped that entire day without a
-single alarm, while giving away roughly 3.5 g of product in every bottle. The control
+Here's the part worth pausing on: **almost every bottle weighed during that drift
+still passed the ±6 g spec** — 22 of the day's 24. A bottle at 503.5 g is comfortably inside
+494–506. A plant relying on spec-checking alone would have seen two slightly heavy bottles
+and carried on, while giving away roughly 3.2 g of product in every bottle. The control
 chart flags it immediately, precisely because it asks "has the process changed?"
 rather than "is this bottle acceptable?"
 
@@ -82,8 +83,8 @@ The visual inspection data tells the same story from a second angle:
 ![p-chart of the daily visual defect rate, with the August 24 spike flagged](/assets/images/2026-08-29-p-chart.png)
 
 The **p-chart** tracks the daily fraction of bottles failing visual inspection
-against its own control limits (`p̄ ± 3√(p̄(1−p̄)/n)`). The baseline defect rate is
-1.68%, and a day at 4% stays under the ~9.5% upper limit — noise, not news. But on
+against its own control limits (`p̄ ± 3√(p̄(1−p̄)/n)`). The average defect rate
+over the whole run, spike included, is 1.68%, and a day at 4% stays under the ~9.5% upper limit — noise, not news. But on
 August 24, **6 of 24 inspected bottles failed (25%)**, nearly three times the limit.
 Two independent charts flagging the same day is exactly the kind of converging
 evidence that turns "the line seems off lately" into "go look at the filler, it
@@ -91,15 +92,15 @@ changed on the 24th."
 
 ## The deeper finding: in control is not the same as capable
 
-The third piece of the study asks a different question. Suppose the special cause is
-found and fixed — is the process, running normally, actually *good enough* for the
+The third piece of the study asks a different question. Setting the special cause
+aside — is the process, running normally, actually *good enough* for the
 ±6 g spec?
 
 ![Histogram of all 475 fill weights against the specification limits, with capability metrics](/assets/images/2026-08-29-capability.png)
 
-The capability study says: **almost, but no.** The process mean sits at 499.99 g —
+The capability study says: **almost, but no.** The process mean sits at 499.98 g —
 beautifully centered on the 500 g target — but the within-subgroup sigma estimate is
-2.07 g, giving **Cp = 0.97 and Cpk = 0.96**. A Cp of exactly 1.0 would mean the
+2.05 g, giving **Cp = 0.97 and Cpk = 0.97**. A Cp of exactly 1.0 would mean the
 process's natural ±3σ spread *just barely* fits inside the spec; the usual minimum
 demanded of a supplier is **1.33**, which leaves margin for the small drifts every
 real process has. At 0.97, this line's natural spread (about ±6.2 g) is slightly
@@ -110,7 +111,9 @@ mathematics.
 Across the demo dataset that shows up as **10 defective bottles out of 475** (2 out
 of spec on weight, 8 visual failures), a **DPMO of 21,053**, and a **sigma level of
 3.53** — respectable, typical of decent small-scale manufacturing, and a long way
-from the 3.4-defects-per-million ideal that gives Six Sigma its name.
+from the 3.4-defects-per-million ideal that gives Six Sigma its name. Note how much of that
+is the one bad day: 8 of the 10 defects, including both weight failures, fall on August 24.
+Without it the count is **2 out of 451**, a DPMO of about 4,400 and a sigma level of 4.12.
 
 This distinction — *in control* versus *capable* — is the single most useful idea in
 the whole toolkit, because the two problems have different owners and different
@@ -120,7 +123,7 @@ fixes:
   and findable — a worn seal, a miscalibrated fill head, a new material lot. The
   operator or line lead can usually hunt it down, and the chart tells them when it
   started.
-- A **capability shortfall** (Cpk 0.96) is a *common cause* problem: the process as
+- A **capability shortfall** (Cpk 0.97) is a *common cause* problem: the process as
   designed simply varies too much. No operator can fix that by paying more
   attention — it takes a management decision: maintenance or upgrade of the filler,
   better upstream material consistency, or renegotiating the spec. Blaming the crew
@@ -130,19 +133,20 @@ fixes:
 
 Put the two findings side by side and cost them:
 
-1. **The drift.** On August 24 the filler ran about 3.3 g high. On the demo's toy
+1. **The drift.** On August 24 the filler ran about 3.3 g above its other days. On the demo's toy
    scale that's trivial — but a real line filling even 10,000 bottles a day gives
    away **33 kg of product per day** at that drift, invisibly, since nearly every
    bottle still passes spec. A control chart catching that on day one instead of at
-   month-end stocktake pays for the entire exercise by itself. (And the same chart
+   month-end stocktake can go a long way towards paying for the exercise. (And the same chart
    protects in the other direction: a *low* drift is a compliance problem, since
    selling underweight product is regulated in most markets.)
-2. **The capability gap.** A DPMO of 21,053 means roughly **2.1% of production is
-   defective** in the long run. For a plant shipping €1M a year of product, that's on
+2. **The defect rate.** A DPMO of 21,053 means **2.1% of the bottles measured were
+   defective**. For a plant shipping €1M a year of product, a year like that is on
    the order of €21k in scrap, rework, and returns — before counting the customer
-   relationships that quietly erode when defects reach them. The capability study
-   converts that from a vague annoyance into a numbered business case for a specific
-   investment: getting Cpk from 0.96 to 1.33 has a calculable payback.
+   relationships that quietly erode when defects reach them. Most of it comes from the
+   single drift day: without August 24 the rate is about 0.44%, or roughly €4.4k. So catching
+   drifts early is the bigger win here. Raising Cpk from 0.97 to 1.33 is the separate, longer-term
+   investment that keeps out-of-spec weights rare even when the process wobbles.
 3. **The data quality dividend.** 5.2% of the raw measurement rows were unusable —
    and every one was caught, logged with a reason, and kept out of the analysis.
    Anyone who has watched a decision get made on a spreadsheet with silently broken
@@ -205,7 +209,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-python generate_data.py --seed 42   # step 1: fake measurements, with planted problems
+python generate_data.py --seed 42 --end-date 2026-08-29   # step 1: fake measurements, with planted problems
 python validate_data.py             # step 2: schema-check every row, reject the bad ones
 python analyze_process.py           # step 3: control charts + capability -> Excel
 ```
@@ -245,7 +249,7 @@ signal flags, plus the two live control charts. The X-bar chart watches the proc
 process *spread*, and stayed quiet throughout — which is itself information: the
 filler drifted high, but it didn't get less consistent. Subgroups left incomplete by
 validation rejections are excluded here (fixed-size SPC constants assume a constant
-subgroup size), which is why 78 of the 100 subgroups appear.
+subgroup size), which is why 79 of the 100 subgroups appear.
 
 **Sheet 3: P Chart.** Daily defect proportions with their variable control limits and
 signal flags, plus the live chart — the August 24 spike to 25% is flagged as beyond

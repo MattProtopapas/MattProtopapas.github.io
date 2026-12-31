@@ -106,8 +106,8 @@ operating cash flows never fully recover the initial outlay within the project's
 useful life. They only clear NPV > 0 because each carries a **salvage value** (5-9% of the
 initial outlay) realized in the project's final year — a cash flow the NPV and
 Profitability Index calculations credit, but the payback calculations, by definition,
-don't. These are the three lowest-NPV Accepts in the whole batch, and it's not a
-coincidence: a project that barely clears the NPV hurdle *and* never technically pays back
+don't. All three are among the five lowest-NPV Accepts in the batch, which is what
+you would expect: a project that barely clears the NPV hurdle *and* never technically pays back
 its own operating cash flows within its useful life is exactly the kind of marginal
 proposal that deserves a second look from a human before capital actually moves — a
 genuinely useful flag that a single "Accept/Reject" column, on its own, would hide.
@@ -124,9 +124,9 @@ approved — and if all nine had been funded anyway, on the strength of a good p
 short payback period, they would have collectively **destroyed $2.31 million in value**.
 
 Put together: analyzing all 20 proposals against the same NPV bar, instead of funding
-whatever gets approved by seniority or momentum, is the difference between a **+$1.30
-million outcome and a swing of over $3.6 million** relative to funding everything that was
-proposed. That's the entire business case for running this analysis in one sentence — using
+whatever gets approved by seniority or momentum, is the difference between **creating $1.30
+million and losing $1.01 million** by funding everything that was proposed — a **$2.31 million
+swing**. That's the entire business case for running this analysis in one sentence — using
 nothing more than the numbers already sitting in the proposal intake.
 
 ## What to actually do with this, this week
@@ -156,7 +156,7 @@ nothing more than the numbers already sitting in the proposal intake.
 To make this concrete, this repository — **[capital-budgeting](https://github.com/MattProtopapas/capital-budgeting)**
 — is a small, self-contained, open-source demo. It:
 
-1. Generates (or accepts your own) capital investment proposals, using
+1. Generates synthetic capital investment proposals, using
    [Faker](https://faker.readthedocs.io/) for realistic synthetic data.
 2. Validates every proposal against [pydantic](https://docs.pydantic.dev/) data contracts —
    negative outlays, mismatched cash-flow arrays, unrecognized asset types, out-of-range

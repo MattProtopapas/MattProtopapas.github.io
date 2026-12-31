@@ -144,9 +144,10 @@ actually happened. The result is the honest kind of messy:
 - To detect a lift of this size reliably the test needs about **141 customers per
   group**. This demo has **22**. It is **underpowered** by a factor of six.
 
-On the money: the offer brought in about **€908 of net revenue**, cost **€725 of
-discount and €44 of contacts**, and — at a 35% gross margin — made **€274 of profit**,
-an ROI of about **36%**. A positive number on a tiny sample. Nobody should roll that out
+On the money: the offer brought in about **€908 of extra revenue** after **€725 of
+discount**, plus **€44 of contacts** — and at a 35% gross margin it **lost about €198**,
+an ROI of about **−26%**. More revenue, but the discount cost more than the extra margin it
+bought. And this is a tiny sample: nobody should roll the offer out, or bury it,
 on the back of four responses, and the workbook says so in plain language: collect more
 customers, test a bigger offer, or run the test over several campaigns.
 
@@ -162,8 +163,8 @@ Put a cost on what the workbook found:
    hid a €70,000 problem.
 4. **Targeting works only if the list is right.** Fifteen customers dropped out of the
    file because of bad data; a customer with a missing industry is still a customer.
-5. **The win-back result is a hypothesis, not a verdict.** A 36% ROI on 22 customers is
-   interesting and unproven. The sample size check is the most valuable part of the
+5. **The win-back result is a hypothesis, not a verdict.** A −26% ROI on 22 customers is
+   a warning, not proof. The sample size check is the most valuable part of the
    answer: you need about 141 per group, or a bigger effect, to know.
 6. **The cheap actions are the ones to try first.** Before any discount, a phone call
    from the account owner to the top ten costs nothing but time and does not teach

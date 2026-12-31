@@ -18,13 +18,12 @@ whether a variation was normal or a signal. This post asks the same kind of ques
 the roster. **Queueing theory** — the Erlang C formula that call centres have staffed with
 for a century, applied to the timestamps your till already records — turns "it's always
 been three" into "Saturday at noon gets 64 customers an hour who take two and a half
-minutes each; three people are 94% busy, four in ten customers wait more than five
-minutes, the average wait is nearly thirteen minutes, and about 28 customers a week give
-up and leave. A fourth person from eleven to three, paid for by dropping the third person
+minutes each; three people are 94% busy, more than six in ten customers face a wait of over
+five minutes, and about three a week give up and leave. A fourth person from eleven to three, paid for by dropping the third person
 before ten and after six, fixes it for no extra wages."
 
-For a small or medium-sized company this is one of the few analyses where the number at
-the bottom is large relative to the size of the business. Wages are usually the biggest
+For a small or medium-sized company this is one of the few analyses that costs almost
+nothing to run and can improve service and cost at the same time. Wages are usually the biggest
 cost an SME can actually control, and the walk-outs are invisible — no one logs the
 customer who didn't buy. The good news is that the data needed is the most basic data a
 counter-service business has: the time on each receipt, and how long each one took.
@@ -82,7 +81,7 @@ business is open, it averages the arrivals across the 26 observed days of that w
 
 The picture is what the owner would have told you, but with numbers on it. Weekdays have
 two peaks — **43 to 68 an hour at 12:00–13:00**, then 37 to 53 at 17:00–18:00 — and a
-trough between them (24 to 37 an hour on Monday to Thursday). Friday runs about 15% ahead of the other weekdays all
+trough between them (24 to 37 an hour on Monday to Thursday). Friday runs about 25% ahead of the other weekdays over the
 day, and its 13:00 slot, at **67.7 an hour**, is the busiest hour of the week. Saturday
 has no trough: it climbs from 16 at opening to **64 at noon** and is still close to 48 at
 four in the afternoon. Sunday peaks at 47 at noon and is quiet by five.
@@ -101,8 +100,8 @@ that serves 80% of customers within five minutes. The grid is the answer to the 
 question, hour by hour: **Saturday needs four people from 11:00 to 15:00, three from 10:00 before that and
 until 18:00 after it, and two at the edges** — a total of 36 staff-hours. Friday
 needs four at lunch and three for most of the rest of the day: 35 staff-hours. The other
-weekdays need three at lunch and three again from 17:00 to 18:00, two otherwise: 28 to
-30. Sunday needs three from 11:00 to 15:00: 20.
+weekdays need three at lunch (four on Tuesday at 13:00) and three again in the 17:00 and 18:00
+slots, two otherwise: 28 to 30. Sunday needs three from 11:00 to 15:00: 20.
 
 Now the roster the business actually runs:
 
@@ -124,8 +123,8 @@ only moving hours does.
 
 **Every weekday is short from 17:00 to 19:00.** The habit roster drops back to two at
 15:00, but the after-work peak from 17:00 needs three on all five weekdays. Ten red
-cells, one per evening hour per weekday, and between them they cost about **€750 a week
-in lost contribution** — more than the whole of Saturday.
+cells, one per evening hour per weekday, and between them they cost about **€211 a week
+in lost contribution** — almost four times the whole of Saturday.
 
 **Friday is a different day and is rostered like a Tuesday.** It needs 35 staff-hours and
 gets 27. Eight of its twelve hours are short-staffed, and two of them — 17:00 and 18:00,
@@ -143,17 +142,19 @@ into a wait time and a cost. Take **Saturday at 12:00**: 64.4 arrivals an hour, 
 seconds each, an offered load of 2.82 — meaning that on average 2.82 people are busy
 serving at any moment. With three on shift, that is **93.9% utilisation**; the chance an
 arriving customer has to wait at all is 88.7%; only **37.4%** are served within five
-minutes against the 80% target; and the average wait is **763 seconds** — nearly thirteen
-minutes. Assuming customers give up after ten, that slot alone loses **28.5 customers a
-week**, worth €189.50 of contribution. The 13:00 slot is nearly as bad (44.7% service
-level, 586-second wait, 22.6 lost). With a fourth person, both slots serve 95–96% within
-five minutes, and Saturday's walk-outs fall from 64 a week to 6.
+minutes against the 80% target; and the average wait would be **763 seconds** — nearly thirteen
+minutes — if nobody ever gave up. People do, of course. Assuming customers leave after ten
+minutes, that slot loses about **3.0 customers a week**, worth €19.74 of contribution; and
+because each one who leaves shortens the queue for everybody behind them, the real wait is
+shorter than the formula's. The 13:00 slot is nearly as bad (44.7% service level, 586-second
+wait, 2.6 lost). With a fourth person, both slots serve 95–96% within five minutes, and
+Saturday's walk-outs fall from about 8 a week to 2.
 
 At the other end of the day, Saturday 08:00 with three people is 21.9% utilised, serves
 100% within five minutes, and pays for **one idle staff-hour** — €14 — with no
 compensating benefit; the same at 09:00, 18:00 and 19:00. Across the whole of Saturday
-the roster loses **64 customers and €428 of contribution a week** and pays €56 for idle
-hours: a **total cost of €932 against €544** for the right-sized roster with the same 36
+the roster loses **8.3 customers and €55 of contribution a week** and pays €56 for idle
+hours: a **total cost of €559 against €516** for the right-sized roster with the same 36
 hours.
 
 ![Chart: Saturday, staff rostered (blue) vs staff required (red) by hour, with arrivals per hour as a line — the flat roster misses the afternoon peak and overshoots the edges](/assets/images/2026-10-19-chart-saturday.png)
@@ -165,21 +166,22 @@ Friday is worse, because there is no idle time to trade:
 ![Hourly Detail tab, Friday rows: eight of twelve slots short-staffed; 13:00 has an 861-second average wait, and 17:00–18:00 read "never clears"](/assets/images/2026-10-19-hourly-detail-friday.png)
 
 The 13:00 slot — 67.7 arrivals against three people — runs at 94.7% utilisation with a
-**14-minute average wait** and loses 33 customers a week. At 17:00 and 18:00 the workbook
+**14-minute average wait** on paper and loses about 3 customers a week. At 17:00 and 18:00 the workbook
 prints *never clears* for the wait: 53 and 49 arrivals an hour against two people is more
-than two people can serve, so there is no steady-state queue, only a growing one. Friday
-as a whole serves **54.5%** of customers within five minutes, loses **81 a week**, and its
-total cost is €918 against €535 for the roster the data supports.
+than two people can serve, so the queue keeps growing until enough people give up: 9 a week
+in the first slot and 6 in the second. Friday
+as a whole serves **54.5%** of customers within five minutes, loses **25.5 a week**, and its
+total cost is €548 against €504 for the roster the data supports.
 
 ## The whole week, and the price of the promise
 
 ![Daily Summary tab: per weekday, customers, peak hour, current vs required staff-hours, wage cost, idle cost, lost customers, lost contribution, service level and total cost](/assets/images/2026-10-19-daily-summary.png)
 
 Adding it up, the current roster runs **187 staff-hours a week where 206 are needed**: 25
-slots short, 6 over. It costs **€2,618 in wages and €2,405 in lost contribution** — the
-walk-outs are almost half the total — for **€5,023 a week**. The required roster costs
-€2,884 in wages, €266 more, but cuts lost contribution to €308: **€3,192 a week**. That
-is **€1,831 a week, about €95,000 a year**, and the achieved service level goes from
+slots short, 6 over. It costs **€2,618 in wages and €476 in lost contribution** — the
+walk-outs are about 15% of the total — for **€3,094 a week**. The required roster costs
+€2,884 in wages, €266 more, but cuts lost contribution to €100: **€2,984 a week**. That
+is **€110 a week, about €5,700 a year**, and the achieved service level goes from
 74.4% to 92.7%.
 
 ![Cost Comparison tab: current roster vs required rosters at 70, 80, 90 and 95% service-level targets — weekly and annual cost, and the saving versus today](/assets/images/2026-10-19-cost-comparison.png)
@@ -189,37 +191,39 @@ recomputing the roster at four targets:
 
 | Target | Staff-hours / week | Wages / week | Lost contribution / week | Total / week | Saving vs today / year |
 |---|---|---|---|---|---|
-| Current roster | 187 | €2,618 | €2,405 | €5,023 | — |
-| 70% within 5 min | 196 | €2,744 | €579 | €3,323 | €88,400 |
-| **80% within 5 min** | **206** | **€2,884** | **€308** | **€3,192** | **€95,200** |
-| 90% within 5 min | 229 | €3,206 | €80 | €3,286 | €90,300 |
-| 95% within 5 min | 246 | €3,444 | €32 | €3,476 | €80,500 |
+| Current roster | 187 | €2,618 | €476 | €3,094 | — |
+| **70% within 5 min** | **196** | **€2,744** | **€162** | **€2,906** | **€9,800** |
+| 80% within 5 min | 206 | €2,884 | €100 | €2,984 | €5,700 |
+| 90% within 5 min | 229 | €3,206 | €32 | €3,238 | −€7,500 |
+| 95% within 5 min | 246 | €3,444 | €13 | €3,457 | −€18,900 |
 
 The shape is the important thing. Going from the current roster to a 70% target recovers
-most of the money, because it fixes the overloaded hours. Going to 80% costs nine more
-hours and is still cheaper overall, because each of those hours saves more in walk-outs
-than it costs in wages. Beyond that, every extra person is buying seconds of waiting time
-for customers who would have stayed anyway: 90% costs €94 a week more than 80%, and 95%
-costs €284 more. The cheapest promise to keep, on this data, is the one in the middle.
+most of the lost contribution, because it fixes the overloaded hours, and on cost alone it is
+the cheapest of the four. Going to 80% takes ten more hours and costs €78 a week more than 70%,
+in exchange for a service level of 92.7% instead of 89.3% — a price many owners would happily
+pay, and still cheaper than today's roster. Beyond that, every extra person is buying seconds
+of waiting time for customers who would have stayed anyway: 90% costs €254 a week more than
+80%, and 95% costs €474 more. A tighter promise is a service decision, not a saving.
 
 ## The business impact, in real numbers
 
 Put a cost on what the workbook found:
 
-1. **About €95,000 a year, for 19 more staff-hours a week.** The current roster is not
-   cheap; it is expensive in a way that doesn't appear on the payroll, because 361
-   customers a week walk out of queues. Fixing the shape of the roster costs €266 a week in
-   wages and recovers €2,100 in contribution.
+1. **About €5,700 a year saved, with 19 more staff-hours a week.** The current roster is
+   more expensive than it looks on the payroll, because about 71 customers a week walk out of
+   queues. Fixing the shape of the roster costs €266 a week in wages and recovers €376 in
+   contribution — and lifts the share served within five minutes from 74% to 93%.
 2. **Saturday needs no more hours, just different ones.** Move the third person's early
    and late hours (8–10, 18–20) to a fourth person at 11–15, and Saturday's cost falls from
-   €932 to €544 a week on the same 36 hours.
+   €559 to €516 a week on the same 36 hours.
 3. **The evening peak is the systematic miss.** One more person from 17:00 to 19:00, Monday
-   to Friday, is ten staff-hours a week — €140 — against roughly €750 of lost contribution.
+   to Friday, is ten staff-hours a week — €140 — against roughly €211 of lost contribution.
 4. **Friday and Sunday are rostered as if they were other days.** Friday needs eight more
-   hours than it gets and Sunday four; both have hours where the queue never clears.
-5. **The promise has an optimum.** 80% within five minutes is the cheapest target overall
-   here; tightening to 95% would cost about €15,000 a year more than that for a queue
-   almost nobody would notice.
+   hours than it gets and Sunday four. On Friday the 17:00 and 18:00 queues never clear, and Sunday's noon slot
+   runs at 99.7%.
+5. **The promise has a price.** 70% within five minutes is the cheapest target overall here
+   and 80% costs about €4,000 a year more; tightening to 95% would cost about €24,600 a year
+   more than 80% for a queue almost nobody would notice.
 6. **The data-quality dividend.** Two percent of the tickets were unusable — and the
    198 stamped outside opening hours would, unfiltered, have created phantom demand at
    3 a.m. and a phantom requirement to staff it.
@@ -370,8 +374,8 @@ limits:
 
 - **Erlang C assumes random arrivals, exponential service times and infinitely patient
   customers.** Real arrivals come in clumps (a bus, a school run), real service times
-  have a long tail, and real customers leave — which is why the walk-out estimate is
-  bolted on separately. Treat the required-staff grid as a well-founded starting point,
+  have a long tail, and real customers leave — which is why the walk-out estimate uses
+  a separate version of the formula, one in which people give up after ten minutes. Treat the required-staff grid as a well-founded starting point,
   not a law.
 - **Whole-hour slots hide within-hour surges.** Saturday 12:00 averages 64 an hour, but
   twenty minutes of it may run at 90. If your business has sharp surges, re-run the
@@ -382,7 +386,7 @@ limits:
   next job.
 - **The patience, wage and margin assumptions drive the money numbers.** Ten minutes'
   patience, €14 an hour and a 65% margin are illustrative. Halve the patience and lost
-  contribution roughly doubles; use your own figures before quoting a saving.
+  contribution more than doubles, to about €1,160 a week; use your own figures before quoting a saving.
 - **Six months is one season.** A café's December is not its June. Run the analysis on a
   window that matches the period you are rostering for, and re-run when the season
   changes.

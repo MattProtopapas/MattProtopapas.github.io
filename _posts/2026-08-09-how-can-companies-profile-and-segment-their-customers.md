@@ -71,8 +71,8 @@ failure reasons:
 ![Sample of the Validation_Report tab](/assets/images/2026-08-09-validation-report.jpg)
 
 Fourteen of the fifty — the single largest failure reason — is a purchase dated *before* the
-customer signed up: exactly the kind of record that, left in, would quietly inflate an
-average tenure or drag a recency number in the wrong direction without anyone noticing. That's
+customer signed up: exactly the kind of record that, left in, would quietly drag
+a recency number in the wrong direction without anyone noticing. That's
 the entire case for a validation tab: not that bad data is rare, but that it's common enough
 to change the answer if it isn't caught first.
 
@@ -93,7 +93,8 @@ guess from the average spend figure alone.
 
 ## Two ways to segment, side by side
 
-The same three signals — **Recency** (days since last purchase), **Frequency** (total
+The same three signals — **Recency** (days since last purchase, or since signup for the 145 customers who
+have never bought), **Frequency** (total
 purchases), and **Monetary** (total spend) — feed two independent segmentations, deliberately
 built two different ways so they can check each other:
 
@@ -111,16 +112,16 @@ built two different ways so they can check each other:
 
 ### The quiet story hiding behind "Champions"
 
-**Champions — the freshest, most frequent, highest-spending customers under the RFM
+**Champions — the freshest and most frequent customers under the RFM
 rules — are only 65 people (6.8% of the base)**, averaging $5,427.90 in lifetime spend and
 buying as recently as 57 days ago on average. That's the segment every loyalty program is
-built to reward, and it's the smallest one on the sheet.
+built to reward, and it's the second-smallest one on the sheet.
 
 Sitting right next to it are three segments that tell a less comfortable story: **At Risk**
 (116 customers, 12.2%), **Need Attention** (91 customers, 9.6%), and **Can't Lose Them** (44
 customers, 4.6%) — 251 customers in total, more than a quarter of the base. Their average
-spend — $4,801.20, $4,628.80, and $3,063.80 respectively — is close to, and in At Risk's case
-actually *higher than*, the average Champion. The difference is recency: 601, 1,130, and 910
+spend — $4,801.20, $4,628.80, and $3,063.80 respectively — is 88%, 85% and 56% of the
+average Champion's. The big difference is recency: 601, 1,130, and 910
 days on average since their last purchase, against Champions' 57. **These are customers who
 already proved they'll spend real money — collectively about $1.11 million in historical
 spend across the three segments, over three times the $352,814 sitting with Champions — and
@@ -134,8 +135,9 @@ The KMeans view, built with no fixed rules at all, puts **181 customers (19.1%)*
 **High-Value** — nearly three times the size of RFM's Champions segment — and gives them an
 even higher average spend, **$7,761.20**, despite an average recency of 489 days, nowhere
 near as fresh as Champions' 57. That's not a bug in either method; it's the two lenses doing
-exactly what they're built to do. RFM's quartile rules require a customer to be top-quartile
-on recency *and* frequency *and* monetary value simultaneously to earn the Champion label —
+exactly what they're built to do. RFM's rules require a customer to be top-quartile
+on recency *and* frequency simultaneously to earn the Champion label (spend is scored, but it
+doesn't decide this label) —
 so a customer who spent enormous amounts but hasn't purchased in over a year gets excluded
 from Champions on the recency test alone, even though their lifetime value is undeniable.
 KMeans doesn't apply that gate; it groups purely by distance across all three standardized
@@ -143,9 +145,9 @@ features, so it happily lumps a very-high-spending, moderately-lapsed customer i
 freshest big spenders, because in three-dimensional feature space they *are* close together.
 
 Neither answer is "more correct." Run side by side, the disagreement itself is the useful
-signal: it flags exactly the pool of high-lifetime-value customers whose recency has started
-slipping — the same 250-ish customers the RFM view separately called At Risk, Need Attention,
-and Can't Lose Them — before they fully cross over into KMeans' lower-value tiers or RFM's
+signal: it flags the high-lifetime-value customers whose recency has started
+slipping. Of KMeans' 181 High-Value customers, 88 are ones the RFM view called At Risk (48) or
+Need Attention (40) — the first names to call — before they fully cross over into KMeans' lower-value tiers or RFM's
 Hibernating bucket.
 
 ## The business impact, in real numbers
@@ -153,7 +155,7 @@ Hibernating bucket.
 Put the two views together and a single, concrete action falls out: the highest-value,
 highest-urgency segment to target this quarter isn't Champions — they're already buying — and
 it isn't Hibernating — they're gone. It's the **251 At Risk / Need Attention / Can't Lose
-Them customers**, worth an average of $4,436 each in historical spend, whose collective $1.11
+Them customers**, worth an average of $4,434 each in historical spend, whose collective $1.11
 million in proven purchasing power is currently getting the same treatment as anyone else on
 the list. Even a modest win-back rate on that group — nudging a fraction of them back to a
 purchase — is worth pursuing before spending the same budget acquiring a new customer from
@@ -183,7 +185,7 @@ scratch, who starts with no purchase history at all.
 To make this concrete, this repository — **[customer-segmentation-profiling](https://github.com/MattProtopapas/customer-segmentation-profiling)**
 — is a small, self-contained, open-source demo. It:
 
-1. Generates (or accepts your own) customer records, using
+1. Generates synthetic customer records, using
    [Faker](https://faker.readthedocs.io/) for realistic synthetic data, with a configurable
    share deliberately corrupted.
 2. Validates every record against [pydantic](https://docs.pydantic.dev/) data contracts — bad

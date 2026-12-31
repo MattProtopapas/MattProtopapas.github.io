@@ -20,9 +20,9 @@ post two weeks ago put a number, with an error bar, on what will sell next month
 them took price as given. This post asks what the price *should* be. **Price elasticity** —
 a regression on the sales history the business already has, judged on contribution margin
 rather than revenue — turns "twenty percent off always works" into "a 20% markdown on
-this product needs a 73% lift in volume to break even, the history says it will get 102%,
-so it earns €961 a week; a 20% markdown on *that* one needs 509% and will get 99%, so it
-loses two-thirds of the product's contribution."
+this product needs a 73% lift in volume to break even, the history says it will get 93%,
+so it earns €713 a week; a 20% markdown on *that* one needs 509% and will get 82%, so it
+loses 70% of the product's contribution."
 
 For a small or medium-sized company this matters more than for a large one, because the
 margin for error is thinner and the pricing team does not exist. A supermarket chain has
@@ -73,7 +73,8 @@ transaction id. What remained is what every estimate in the workbook ran on:
 ![Input Data tab: one row per product per week per channel, with cost, price, units, revenue and the promotion flag](/assets/images/2026-10-12-input-data.png)
 
 The pipeline collapses the two channels into one price/volume observation per product per
-week, divides each week's units by a calendar-month index so that the November peak is not
+week, leaves out the weeks in which one channel's row was rejected (half a week's sales would
+look like a collapse in demand), divides each week's units by a calendar-month index so that the November peak is not
 credited to the promotions that tend to run in it, fits the log-log regression per
 product, and classifies the result:
 
@@ -83,33 +84,32 @@ Read down the classification column and the sheet answers the question an SME ow
 actually has — *which of my products can take a price rise, and which are the ones people
 compare?* — before any of the detail:
 
-- **Thirteen products (green) are Safe to raise**: their estimated elasticity sits
-  between −0.43 and −0.95, and every simulated price increase adds contribution.
-- **Twenty-four (yellow) are Price-sensitive**, with elasticities from −1.00 down to −3.18.
+- **Eighteen products (green) are Safe to raise**: their estimated elasticity sits
+  between −0.37 and −0.94, and every simulated price increase adds contribution.
+- **Twenty-two (yellow) are Price-sensitive**, with elasticities from −1.04 down to −3.12.
   Whether the right move for these is a discount or, surprisingly, a rise, depends on
   the current margin — more on that below.
-- **Three are Inconclusive** (grey): *Machine Not Set*, *Since Blue Tin* and *All Better
-  Kit* each have a t-statistic between −1.15 and −1.99, so the data cannot say whether
-  their customers react to price at all. The right action is a deliberate price test,
-  not a guess.
-- **None are Insufficient data**, because two years of history gave every product at
-  least eight distinct price points and 97 weeks with sales.
+- **None are Inconclusive**: every slope is at least 2.8 standard errors away from zero. In
+  your own data some probably will be, and the right action for those is a deliberate price
+  test, not a guess.
+- **None are Insufficient data** either, because two years of history gave every product at
+  least eight distinct price points and 93 usable weeks.
 
 Because this is synthetic data, the workbook can also show how close the estimates got.
-Across all 40 products the estimated elasticity was within **0.14 of the true value on
-average** (median 0.10), and **37 of 40 land on the same side of −1 as the truth**. The
-three that don't are instructive: *Blue Best Set* (estimated −1.12, true −0.60) and
-*Discover Early Tin* (estimated −1.04, true −0.57) both have an R² below 0.14 and are the
-two weakest fits on the Price-sensitive list, and *Require Sit Jar* sits at exactly −1.00
-against a true −1.08. The lesson is the one the t-stat and R² columns are there to teach:
+Across all 40 products the estimated elasticity was within **0.08 of the true value on
+average** (median 0.06), and **all 40 land on the same side of −1 as the truth**. Two are
+close calls, though: *Require Sit Jar* sits at −1.04 against a true −1.08, and *Mouth Play
+Pack* at −0.94 against a true −0.92. And the misses are bigger where the fit is weak:
+*Save Knowledge Blend* (estimated −0.67, true −0.49) and *Perform Fall Pack* (−0.56 against
+−0.38) both have an R² of 0.20 or less. The lesson is the one the t-stat and R² columns are there to teach:
 a product whose fit is poor and whose slope hugs the boundary should be treated as
 borderline, whatever the label says.
 
 ## What the regression is actually looking at
 
 It helps to see the raw material. Plotted straight from the Input Data tab, here is every
-week of *Source Great Pack* — the product with the strongest fit in the range (R² 0.84,
-t-statistic −23) — with the price it sold at on the horizontal axis and the units it sold
+week of *Source Great Pack* — the most price-sensitive product in the range, with one of the best
+fits (R² 0.84, t-statistic −23) — with the price it sold at on the horizontal axis and the units it sold
 that week on the vertical:
 
 ![Chart: Source Great Pack, weekly units sold against unit price over two years — at €24 it sold 400–740 a week, at €36–38 around 100–250](/assets/images/2026-10-12-chart-sku-0025-elastic.png)
@@ -117,36 +117,35 @@ that week on the vertical:
 Twelve distinct price points between €24.02 and €41.90, and a curve any shopkeeper would
 recognise: at €24 it sold 400 to 740 units a week, at €36 to €38 it sold 100 to 250. The
 fitted elasticity is **−3.12** (the hidden truth was −3.08). Compare *Human Bar Roll*,
-the Safe-to-raise product closest to the boundary:
+a Safe-to-raise product:
 
 ![Chart: Human Bar Roll, weekly units sold against unit price — the cloud drifts only gently downward as the price moves from €41 to €76](/assets/images/2026-10-12-chart-sku-0034-inelastic.png)
 
-Eighteen price points between €41 and €76, and volume that drifts from roughly 200–260 a
-week down to about 150. The fitted elasticity is **−0.95**: customers notice, but not
-much. The scatter is also wider — the handful of weeks at 30–70 units at the same price as
-weeks of 150 — which is why its R² is 0.13 against 0.84 for *Source Great Pack*, and why
-it sits closer to the boundary than its label suggests.
+Eighteen price points between €41 and €76, and volume that drifts from roughly 160–260 a
+week down to about 145. The fitted elasticity is **−0.79**: customers notice, but not
+much. The scatter is also wide compared with that gentle slope — weeks at the same price run
+from about 120 to 170 units — which is why its R² is 0.48 against 0.84 for *Source Great Pack*.
 
 ## Which products to put up, and by how much
 
-![Safe to Raise tab: the thirteen inelastic products with their current price and margin, the best simulated price move and the contribution it adds](/assets/images/2026-10-12-safe-to-raise.png)
+![Safe to Raise tab: the eighteen inelastic products with their current price and margin, the best simulated price move and the contribution it adds](/assets/images/2026-10-12-safe-to-raise.png)
 
-The thirteen Safe-to-raise products carry **€67,900 a week of contribution** between them
+The eighteen Safe-to-raise products carry **€109,400 a week of contribution** between them
 at current prices. The Price Change Simulation tab reprices each of them at −20% to +20%
 in 5% steps and recomputes the expected units, revenue and contribution. Two things stand
 out.
 
 **The gain from a modest rise is large, and it comes from the thin-margin products.**
-Putting all thirteen up by 5% adds **10.0% to their combined contribution** — roughly
-€6,800 a week — and 10% adds 19.5%. *Mouth Play Pack* (elasticity −0.70) sells 487 units a
-week at €57.78 against a cost of €44.89, a margin of only 22%. A 5% rise costs it 3.4% of
-its volume and adds **18.3%** to its contribution; a 10% rise adds 35.5%, because on a
+Putting all eighteen up by 5% adds **8.8% to their combined contribution** — roughly
+€9,600 a week — and 10% adds 17.1%. *Mouth Play Pack* (elasticity −0.94) sells 553 units a
+week at €57.78 against a cost of €44.89, a margin of only 22%. A 5% rise costs it 4.5% of
+its volume and adds **16.9%** to its contribution; a 10% rise adds 32.4%, because on a
 €12.89 margin an extra €5.78 of price is almost pure profit:
 
 ![Price Change Simulation tab: Sure Collection Jar (elastic) improves contribution with every cut and loses with every rise; Mouth Play Pack (inelastic) is the mirror image](/assets/images/2026-10-12-price-change-simulation.png)
 
-*Human Bar Roll*, by contrast, already earns a 56% margin and sits at −0.95; a 5% rise
-adds just 3.9%. The elasticity tells you which direction; the margin tells you how much
+*Human Bar Roll*, by contrast, already earns a 56% margin; although its customers react a
+little less to price (−0.79), a 5% rise adds just 4.7%. The elasticity tells you which direction; the margin tells you how much
 it is worth.
 
 **The "best move" column stops at +20% because the simulation does, not because that is
@@ -159,34 +158,34 @@ inside the range of prices actually observed. That is why the recommendation col
 
 ![Promo Scenarios tab: Sure Collection Jar pays at every depth, Begin Performance Bag loses at 5% and is below cost from 25%, Mouth Play Pack loses at every depth](/assets/images/2026-10-12-promo-scenarios.png)
 
-This is the tab to open before planning the holiday promotions. For each of the 37
-products with a usable elasticity and each markdown from 5% to 30%, it shows the promo
+This is the tab to open before planning the holiday promotions. For each of the 40
+products and each markdown from 5% to 30%, it shows the promo
 price, the unit margin left, the lift the discount *needs* to break even, the lift the
-elasticity says it will *get*, and the contribution before and after. Of the **222
-scenarios, 50 add contribution, 154 lose it, and 18 take the product below cost.** Only
-**nine of the 37 products** have any markdown depth that pays. The three products in the
+elasticity says it will *get*, and the contribution before and after. Of the **240
+scenarios, 49 add contribution, 173 lose it, and 18 take the product below cost.** Only
+**nine of the 40 products** have any markdown depth that pays. The three products in the
 screenshot are the three cases you will meet in your own range:
 
 **Elastic and well-margined: the discount earns its keep.** *Sure Collection Jar*
-(elasticity −3.15, margin 47%) needs a 72.9% lift to break even on a 20% markdown and is
-expected to get 101.9%; contribution goes from €5,701 a week to **€6,662 (+16.8%)**. The
-gain peaks at 25% off (+17.1%) and starts to fall at 30%, because by then the remaining
-€9.80 of unit margin needs a 172% lift and the elasticity only delivers 208%. The tab
+(elasticity −2.95, margin 47%) needs a 72.9% lift to break even on a 20% markdown and is
+expected to get 93.1%; contribution goes from €6,068 a week to **€6,781 (+11.7%)**. That is
+the peak: 25% off adds 10.5% and 30% off only 5.3%, because by then the remaining
+€9.80 of unit margin needs a 172% lift and the elasticity delivers 186%, barely more. The tab
 tells you not just *whether* to discount but *how deep*.
 
 **Elastic but thin-margined: the discount loses money anyway.** *Begin Performance Bag*
-has almost the same elasticity (−3.09) but a 24% margin. Even a 5% markdown needs a
-26.4% lift and will get 17.1%, so contribution falls 7.3%; at 20% off it falls 67%; at 25%
+has a similar elasticity (−2.69) but a 24% margin. Even a 5% markdown needs a
+26.4% lift and will get 14.8%, so contribution falls 9.1%; at 20% off it falls 70%; at 25%
 the promo price is below cost. Customers *are* price-sensitive — that is exactly why the
-extra volume cannot cover the margin given away. Its best move is actually a **15% rise**
-(+5.7%).
+extra volume cannot cover the margin given away. Its best move is actually a **20% rise**
+(+12.4%).
 
 **Inelastic: keep it off the promo list altogether.** *Mouth Play Pack* needs an 866%
-lift to break even on a 20% markdown and will get 17%. Discounting an inelastic product
+lift to break even on a 20% markdown and will get 23%. Discounting an inelastic product
 is paying customers who were going to buy anyway.
 
-That last pattern is more common than the classification suggests. Of the 24
-Price-sensitive products, **fifteen** have a *rise* as their best simulated move, because
+That last pattern is more common than the classification suggests. Of the 22
+Price-sensitive products, **thirteen** have a *rise* as their best simulated move, because
 their current margin is below the Lerner optimum for their elasticity. *Themselves
 Production Set* is the extreme case: elasticity −2.17, but a price of €28.13 against a
 cost of €25.68 — an 8.7% margin where the rule says 46%. A 20% rise loses a third of its
@@ -197,22 +196,22 @@ statement about customers; whether to cut is a statement about margin.
 
 Put a cost on what the workbook found:
 
-1. **Thirteen products can take a 5% rise and add about €6,800 a week of contribution
-   between them** — with the thin-margin ones doing most of the work: *Mouth Play Pack*
-   (+€1,150 a week, +18%), *Perform Fall Pack* (+€1,030) and *Grow Fall Jar* (+€900,
-   +26%) account for nearly half. Done as a +5–10% test on the strongest fits first, that
+1. **Eighteen products can take a 5% rise and add about €9,600 a week of contribution
+   between them.** Four account for nearly half of it: *Mouth Play Pack* (+€1,207 a week,
+   +17%), *Machine Not Set* (+€1,111), *Perform Fall Pack* (+€999) and *Grow Fall Jar*
+   (+€899, +26%). Done as a +5–10% test on the strongest fits first, that
    is a few weeks' work.
-2. **Only nine of 37 products have any discount depth that pays.** A holiday campaign
+2. **Only nine of 40 products have any discount depth that pays.** A holiday campaign
    that marked down the "usual" list would, on this data, lose contribution on roughly
    three products in four. Eight of the nine that pay — *Sure Collection Jar*, *Source Great Pack*,
    *Face Election Kit*, *Participant Dark Box* and four others — can go to 30% off and
-   still come out ahead; the ninth, *Ago Site Jar*, only to 10%.
+   still come out ahead; the ninth, *Ago Site Jar*, only to 5%.
 3. **The most price-sensitive products are not necessarily the ones to discount.** *Begin
-   Performance Bag* is the fourth most elastic product in the range and loses money at
-   any markdown. Fifteen of the 24 elastic products should go *up*.
-4. **Three products should not be touched until a controlled test has been run**, and
-   two more sit close enough to the boundary, with weak enough fits, to be treated the
-   same way. The t-stat and R² columns exist to stop a confident-looking number from
+   Performance Bag* is the eighth most elastic product in the range and loses money at
+   any markdown. Thirteen of the 22 elastic products should go *up*.
+4. **A label is only as good as its fit.** Six of the eighteen Safe-to-raise products have an
+   R² below 0.12, so test a small rise on those before rolling it out, and treat the two
+   products sitting right at the −1 boundary the same way. The t-stat and R² columns exist to stop a confident-looking number from
    becoming a confident-looking mistake.
 5. **The data-quality dividend.** Three percent of the raw rows were unusable — a
    regression run on a file with revenue that doesn't match price × units and dates in
@@ -226,7 +225,7 @@ Put a cost on what the workbook found:
    enough for most products to have seen three or more distinct prices; if a product has
    only ever had one price, the method has nothing to work with and a small deliberate
    test is the only way to learn.
-2. **Run the pipeline and start on the Inconclusive and Insufficient rows.** These are
+2. **Run the pipeline and start on any Inconclusive and Insufficient rows.** These are
    the products you know least about. Pick the highest-volume ones and plan a 5% price
    test for a month, so that next quarter they have data.
 3. **Take the Safe-to-raise list, sort by fit quality, and raise the top three to five by
@@ -285,17 +284,16 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-python generate_data.py --products 40 --weeks 104 --seed 42   # step 1: fake products + weekly sales, hidden true elasticities
-python validate_data.py                                       # step 2: schema checks, rejection report
-python analyze_pricing.py                                     # step 3: elasticity, margin impact, promo scenarios -> 7-tab Excel workbook
+python generate_data.py --products 40 --weeks 104 --seed 42 --as-of 2026-09-30   # step 1: fake products + weekly sales, hidden true elasticities
+python validate_data.py                                                          # step 2: schema checks, rejection report
+python analyze_pricing.py                                                        # step 3: elasticity, margin impact, promo scenarios -> 7-tab Excel workbook
 ```
 
-Then open `output/pricing_analysis.xlsx`. With `--seed 42` you'll get exactly the numbers
-quoted in this post; the workbook committed to the repository was produced the same way,
+Then open `output/pricing_analysis.xlsx`. With `--seed 42` and that `--as-of` date you'll
+get exactly the numbers quoted in this post; the workbook committed to the repository was produced the same way,
 so you can also just browse it on GitHub without running anything. (One caveat, as with
-the forecasting demo: the generator dates the history to end on the most recent Monday,
-so if you run it later than the week this post was written the weeks will be labelled
-differently — the products, prices and every estimate will be the same.)
+the forecasting demo: without `--as-of` the history ends on the most recent Monday, which moves
+the seasons and the promotions, so the estimates will be somewhat different.)
 
 Options worth playing with: `--products` and `--weeks` change the size of the dataset;
 `--error-rate 0` gives a perfectly clean file (and an empty validation report); a

@@ -16,8 +16,8 @@ post asked which long-term projects deserve money; the
 post asked how much cash is tied up in stock. This post is the day-to-day cash view that
 sits underneath both: *what is the chance we run short of cash in the next 90 days, and
 how much cash do we actually need to hold?* The method is a **Monte Carlo cash-flow
-simulation** — run the next 90 days thousands of times, each time letting customers pay a
-little early or a lot late, bills come in a bit higher or lower, and an occasional
+simulation** — run the next 90 days thousands of times, each time letting customers pay
+on time or late, bills come in a bit higher or lower, and an occasional
 repair or surprise land — and count how often the balance goes wrong.
 
 For a small or medium-sized company this matters more than almost anything else on this
@@ -35,7 +35,7 @@ the *worst moment*, not the average end of the quarter.
 | **A probability instead of a reassurance** | "There is a 24% chance we dip below zero in the next 90 days" is a number you can plan around. "It should be fine" is not. |
 | **The lowest point, not just the end point** | An account that ends the quarter at €26,000 can be at −€12,000 on the 26th. The simulation tracks every day, so it shows the dip, not just the destination. |
 | **How much cash is enough** | The extra buffer you need for a 95% or 99% chance of staying above your minimum cushion, in euros. That is the size of the credit line to negotiate, or the amount to leave in the business before taking a dividend. |
-| **What slow-paying customers really cost** | One scenario moves every customer payment back a week. The impact on the chance of a shortfall is usually far bigger than a few percent of lost sales. |
+| **What slow-paying customers really cost** | One scenario moves every credit customer's payment back a week. The impact on the chance of a shortfall is usually far bigger than a few percent of lost sales. |
 | **A stress test for the bad quarter** | Six scenarios — upside, slow payers, downturn, cost shock, "perfect storm" — run on the same random numbers, so differences between them come from the scenario, not luck. |
 | **The break-even level of sales** | The share of forecast inflows that must actually arrive to cover outflows: your real margin for error, stated as a percentage. |
 | **Honest data handling** | A validation step rejects negative amounts, impossible frequencies, out-of-range probabilities, blanks and duplicates before the simulation runs. |
@@ -128,16 +128,16 @@ the scenarios go next:
 |---|---|---|---|
 | Base | as forecast | **24.3%** | €27,975 |
 | Upside | sales +10%, less volatility | 3.6% | €6,932 |
-| Slow payers | customers pay **7 days later** | **61.6%** | €45,277 |
+| Slow payers | credit customers pay **7 days later** | **49.5%** | €39,877 |
 | Cost shock | outflows +10% | 67.7% | €51,760 |
-| Downturn | sales −15%, +3 days late, more volatile | 88.5% | €70,748 |
-| Perfect storm | sales −15%, costs +10%, +5 days late | **99.3%** | €103,870 |
+| Downturn | sales −15%, +3 days late, more volatile | 86.5% | €68,830 |
+| Perfect storm | sales −15%, costs +10%, +5 days late | **99.0%** | €100,770 |
 
 Three things are worth taking from that table. **First, a one-week delay in customer
-payments alone raises the chance of a shortfall from 24% to 62%** — almost as damaging as
-a 10% rise in every cost (68%). Timing matters about as much as amounts. **Second, in the
-Perfect Storm** the median day on which the business first goes negative is **day 32**,
-with a 46% chance of being short by day 30. **Third, the Upside scenario** shows what a
+payments alone doubles the chance of a shortfall, from 24% to about 50%**. A 10% rise in
+every cost is worse still (68%), but nobody lost a single sale here: timing alone did it. **Second, in the
+Perfect Storm** the median day on which the business first goes negative is **day 37**,
+with a 37% chance of being short by day 30. **Third, the Upside scenario** shows what a
 modest 10% sales gain does for cash: the extra buffer needed falls from €27,975 to
 €6,932. Sales growth is the cheapest financing there is.
 
@@ -152,7 +152,7 @@ Put a cost on what the workbook found:
    short of 99%. That is the size of the overdraft facility or cash reserve to arrange
    *before* it is needed — not during the week it is needed.
 3. **Customer payment speed is a financing decision.** Seven days of lateness takes the
-   shortfall risk from 24% to 62%. Chasing six invoices can be worth more than
+   shortfall risk from 24% to about 50%. Chasing six invoices can be worth more than
    most cost-cutting.
 4. **The business is structurally short.** Outflows exceed inflows by €18,681 over the
    quarter; even before any bad luck, sales must run 7.7% above plan just to stand still.

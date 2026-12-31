@@ -117,8 +117,8 @@ segment, opposite policies.
 ### The trap hiding in the totals
 
 Here's the number that makes the per-unit view worth the effort. The over-invested units
-are collectively holding about **$99.0 million more inventory than their optimum**; the
-under-invested units are collectively **$89.4 million short** of theirs. Net those against
+are collectively holding about **$97.4 million more inventory than their optimum**; the
+under-invested units are collectively **$87.7 million short** of theirs. Net those against
 each other and the firm-wide inventory balance looks roughly right — off by only about $10
 million on hundreds of millions of working capital. **The totals almost perfectly conceal
 the fact that 120 of 142 units are running the wrong policy.** One side of the business is
@@ -148,8 +148,8 @@ Three things jump out of this run's summary:
   restrictive, 6 flexible. Whatever inventory policy that segment is following, it isn't
   one anchored to the carrying-vs-shortage trade-off.
 - **Pharmaceuticals and Consumer Packaged Goods run the shortest average cycles** (57.9 and
-  57.0 days) — yet Pharmaceuticals still posts the second-largest financing gap ($77.7
-  million), simply because its 24 units move so much volume. A short cycle isn't the same
+  57.0 days) — yet Pharmaceuticals still posts the third-largest financing gap ($77.7
+  million, a hair behind Automotive Parts), simply because its 24 units move so much volume. A short cycle isn't the same
   thing as a small funding requirement.
 
 That's the value of the rollup: it doesn't replace the per-unit tab, it tells you which
@@ -286,7 +286,7 @@ working-capital run is an input to a financing and inventory-policy decision, no
 decision itself — in the same way the reorder points, project rankings, and customer
 segments from earlier posts are inputs to a decision, not a replacement for judgment. Used
 that way, the cash-cycle framework turns "our inventory levels feel about right" into
-"here are the 120 of 142 units running the wrong policy, the $99 million we could release,
+"here are the 120 of 142 units running the wrong policy, the $97 million we could release,
 and the $508.7 million of cash cycle we're currently funding without ever having decided
 to" — a genuinely useful upgrade for any company's short-term financial planning, using
 nothing more than the figures already sitting in its financial statements.
